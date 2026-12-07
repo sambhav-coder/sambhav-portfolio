@@ -14,6 +14,7 @@ function GoTop() {
 
   const scrollToTop = useCallback(() => {
     lenis.scrollTo(0, {
+      immediate: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
       duration: 1.5,
       force: true,
       easing: (t) => Math.min(1, 1.001 - 2 ** (-10 * t)),

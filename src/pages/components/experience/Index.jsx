@@ -56,9 +56,9 @@ function Experience() {
 
   return (
     <>
-      <section className={clsx(styles.titleContainer, 'layout-block-inner')}>
+      <section id="journey" tabIndex={-1} className={clsx(styles.titleContainer, 'layout-block-inner')}>
         <h1 className={clsx(styles.title, 'h1')}>
-          <AppearByWords>Ventures</AppearByWords>
+          <AppearByWords>Journey</AppearByWords>
         </h1>
       </section>
       <section ref={rootRef} className={clsx(styles.root, 'layout-block-inner')}>

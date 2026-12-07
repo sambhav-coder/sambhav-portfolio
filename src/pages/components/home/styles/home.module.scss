@@ -8,48 +8,58 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: calc(var(--layout-columns-gap) + 3.1vw) var(--layout-margin)
-    calc(var(--layout-columns-gap) * 2);
 
+  --white: var(--midnight);
+  color: var(--text);
+  min-height: 30rem;
+  padding: var(--nav-clear) var(--gutter) var(--s6);
   box-shadow:
-    inset 0 calc(var(--layout-columns-gap) + 3.2vw) 0 0 var(--white),
-    inset calc(var(--layout-margin) * -1.05) 0 0 0 var(--white),
-    inset 0 calc(var(--layout-columns-gap) * -1.0065 * 2) 0 0 var(--white),
-    inset calc(var(--layout-margin) * 1.05) 0 0 0 var(--white);
-
-  @include mobile {
-    padding: calc(var(--layout-columns-gap) + 6.5vw) var(--layout-margin)
-      calc(var(--layout-columns-gap) * 2);
-    box-shadow:
-      inset 0 calc(var(--layout-columns-gap) + 6.6vw) 0 0 var(--white),
-      inset calc(var(--layout-margin) * -1.1001) 0 0 0 var(--white),
-      inset 0 calc(var(--layout-columns-gap) * -1.04 * 2) 0 0 var(--white),
-      inset calc(var(--layout-margin) * 1.1001) 0 0 0 var(--white);
-  }
+    inset 0 var(--nav-clear) var(--paper),
+    inset var(--gutter) 0 var(--paper),
+    inset calc(-1 * var(--gutter)) 0 var(--paper),
+    inset 0 calc(-1 * var(--s6)) var(--paper);
   .topContainer {
-    padding: var(--layout-columns-gap) 0px;
-    flex: 0 1 auto;
-    background-color: var(--white);
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: end;
+    gap: var(--s5);
+    padding: clamp(1.5rem, 5vh, 4rem) 0 clamp(1.75rem, 5vh, 4rem);
+    background: var(--paper);
+  }
+  .kicker {
+    display: flex;
     align-items: center;
-    box-shadow: 0 0 0 calc(var(--layout-columns-gap) * 0.04) var(--white);
-    @include mobile {
-      box-shadow: 0 0 0 calc(var(--layout-columns-gap) * 0.04) var(--white);
+    gap: var(--s3);
+    margin-bottom: var(--s3);
+    font: 600 var(--label) / 1.4 var(--body);
+    text-transform: uppercase;
+    letter-spacing: 0.19em;
+    color: var(--accent);
+    &::before {
+      content: '';
+      width: 2.4rem;
+      height: 1px;
+      background: currentColor;
     }
-    .leftContainer {
-      grid-column: 1 / 9;
-      height: auto;
-      display: flex;
-      flex-direction: column;
-      @include mobile {
-        width: 100%;
-      }
+  }
+  .rightContainer {
+    max-width: 34ch;
+    color: var(--secondary);
+    margin-bottom: 0.35em;
+  }
+  @include mobile {
+    .topContainer {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s4);
+      padding-block: var(--s5);
     }
     .rightContainer {
-      height: auto;
-      grid-column: 11 / 17;
+      max-width: 46ch;
+    }
+    .leftContainer h1 {
+      font-size: clamp(2.25rem, 11.3vw, 5.6rem);
     }
   }
-
   .bottomContainer {
     position: relative;
     flex: 1 1 auto;
@@ -89,14 +99,6 @@
     }
   }
 
-  .rightContainerMobile {
-    background-color: var(--white);
-    @include mobile {
-      height: auto;
-      padding-top: var(--layout-columns-gap);
-      box-shadow: 0 0 0 calc(var(--layout-columns-gap) * 0.04) var(--white);
-    }
-  }
   .infiniteContainer {
     position: absolute;
     width: 100%;
@@ -104,8 +106,31 @@
     bottom: 0;
     background-color: var(--white);
     overflow: hidden;
-    height: calc(var(--layout-columns-gap) * 2);
+    height: var(--s6);
+    display: flex;
+    align-items: center;
     left: var(--layout-margin);
     width: calc(100% - 2 * var(--layout-margin));
   }
+}
+
+.still {
+  height: 100%;
+  background: radial-gradient(
+    ellipse at 38% 42%,
+    var(--lavender),
+    var(--iris) 23%,
+    var(--surface) 57%,
+    var(--midnight)
+  );
+}
+.infiniteContainer {
+  justify-content: center;
+  font: 500 var(--label) / 1.3 var(--body);
+}
+.infiniteContainer > div {
+  width: 100%;
+}
+.infiniteContainer > div > div > span {
+  font-size: var(--label) !important;
 }

@@ -6,9 +6,9 @@ import Process from '@src/pages/about/components/process/Process';
 import CustomHead from '@src/components/dom/CustomHead';
 
 const seo = {
-  title: 'Your Name - About',
+  title: 'Sambhav Yadav - About',
   description: 'A short summary of your background, told in your own voice.',
-  keywords: ['Your Name', 'About', 'Your Role', 'Your Industry'],
+  keywords: ['Sambhav Yadav', 'About', 'Your Role', 'Your Industry'],
 };
 function Page() {
   return (

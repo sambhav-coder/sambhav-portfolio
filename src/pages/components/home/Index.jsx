@@ -1,5 +1,7 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
 
+import { useMedia } from 'react-use';
+import profile from '@src/constants/profile';
 import FloatingMeshes from '@src/pages/components/home/components/floatingMeshes/Index';
 import InfiniteText from '@src/components/animationComponents/infiniteText/Index';
 import clsx from 'clsx';
@@ -74,7 +76,8 @@ const performMoves = (rectangles, gridWidth, gridHeight) => {
 
 function Home() {
   const isMobile = useIsMobile();
-  const [timeline, setTimeline] = useState(null);
+  const timeline = useRef(null);
+  const reduced = useMedia('(prefers-reduced-motion: reduce)', false);
   const rootRef = useRef();
   const rectRefs = useRef([]);
   const svgRef = useRef();
@@ -117,7 +120,7 @@ function Home() {
       const tl = gsap.timeline({
         onComplete: () => {
           const newMovements = performMoves(initialPositions, gridWidth, gridHeight);
-          setTimeline(animateRectangles(newMovements));
+          timeline.current = animateRectangles(newMovements);
         },
       });
 
@@ -166,22 +169,12 @@ function Home() {
   );
 
   useIsomorphicLayoutEffect(() => {
-    const ctx = gsap.context(() => {
-      if (timeline) {
-        timeline.kill();
-      }
-
-      const newTimeline = animateRectangles(performMoves(initialPositions, gridWidth, gridHeight));
-      setTimeline(newTimeline);
-    });
-
+    if (reduced) return undefined;
+    timeline.current = animateRectangles(performMoves(initialPositions, gridWidth, gridHeight));
     return () => {
-      ctx.kill();
-      if (timeline) {
-        timeline.kill();
-      }
+      timeline.current?.kill();
     };
-  }, [animateRectangles]);
+  }, [animateRectangles, initialPositions, gridWidth, gridHeight, reduced]);
 
   useIsomorphicLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -222,22 +215,20 @@ function Home() {
   );
 
   return (
-    <section ref={rootRef} className={clsx(styles.root)}>
-      <div className={clsx(styles.topContainer, 'layout-grid-inner')}>
+    <section data-theme="dark" ref={rootRef} className={clsx(styles.root)}>
+      <div className={styles.topContainer}>
         <div className={styles.leftContainer}>
-          <h2 className="h2">A Short Line</h2>
-          <h2 className={clsx('h2', 'bold')}>That Says What You Do.</h2>
+          <span className={styles.kicker}>Developer portfolio</span>
+          <h1 className="display-title">
+            Sambhav <em>Yadav</em>
+          </h1>
         </div>
-        {!isMobile && (
-          <h6 className={clsx('h6', styles.rightContainer)}>
-            I&apos;m Your Name, a short description of your work. Two sentences is the right length here. The second one gives a little more context.
-          </h6>
-        )}
+        <p className={clsx('prose', styles.rightContainer)}>{profile.description}</p>
       </div>
 
       <div className={styles.bottomContainer}>
-        <FloatingMeshes />
-        <div onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave} className={styles.svgWrapper}>
+        {reduced ? <div className={styles.still} aria-hidden="true" /> : <FloatingMeshes />}
+        <div onMouseEnter={reduced ? undefined : onMouseEnter} onMouseLeave={reduced ? undefined : onMouseLeave} className={styles.svgWrapper}>
           <svg ref={svgRef} width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
             <rect x="0" y="0" className={styles.mask2} width="100%" height="100.3%" />
             <mask id="mask" x="0" y="0">
@@ -248,14 +239,8 @@ function Home() {
           <div ref={divWrapper} />
         </div>
       </div>
-      {isMobile && (
-        <div className={styles.rightContainerMobile}>
-          <h6 className="h6"> I&apos;m Your Name, a short description of your work. Two sentences is the right length here. The second one gives a little more context.</h6>
-        </div>
-      )}
-
-      <div ref={infiniteTextRef} className={styles.infiniteContainer}>
-        <InfiniteText text="Scroll Down" length={5} />
+      <div aria-hidden="true" ref={infiniteTextRef} className={styles.infiniteContainer}>
+        {reduced ? <span>Scroll down ↓</span> : <InfiniteText text="Scroll Down" length={5} />}
       </div>
     </section>
   );

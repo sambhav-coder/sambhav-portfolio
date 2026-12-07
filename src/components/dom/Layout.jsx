@@ -1,6 +1,7 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { Transition as ReactTransition, SwitchTransition } from 'react-transition-group';
 
+import { useMedia } from 'react-use';
 import Footer from '@src/components/dom/Footer';
 import PreFooter from '@src/components/dom/PreFooter';
 import gsap from 'gsap';
@@ -13,6 +14,7 @@ function Layout({ children, layoutRef, mainRef, router }) {
     useShallow((state) => [state.lenis, state.introOut, state.setIsLoading, state.isMenuOpen, state.setIsMenuOpen, state.setIsAbout]),
   );
 
+  const reduced = useMedia('(prefers-reduced-motion: reduce)', false);
   const enterTimelineRef = useRef();
   const exitTimelineRef = useRef();
 
@@ -23,11 +25,17 @@ function Layout({ children, layoutRef, mainRef, router }) {
   const handleEnter = useCallback(
     () => {
       if (introOut) {
+        if (reduced) {
+          setIsAbout(router.pathname === '/about');
+          setIsLoading(false);
+          lenis.start();
+          return;
+        }
         if (exitTimelineRef.current) exitTimelineRef.current.pause();
 
         const tl = gsap.timeline({
           onComplete: () => {
-            setIsAbout(router.asPath === '/about');
+            setIsAbout(router.pathname === '/about');
             setIsLoading(false);
             lenis.start();
           },
@@ -43,7 +51,7 @@ function Layout({ children, layoutRef, mainRef, router }) {
             height: '90%',
             opacity: 1,
             onComplete: () => {
-              setIsAbout(router.asPath === '/about');
+              setIsAbout(router.pathname === '/about');
               setIsEntering(false);
             },
           },
@@ -84,7 +92,7 @@ function Layout({ children, layoutRef, mainRef, router }) {
             3,
           )
           .to(
-            'header',
+            '#site-nav',
             {
               ease: 'power2.inOut',
               autoAlpha: 1,
@@ -104,7 +112,7 @@ function Layout({ children, layoutRef, mainRef, router }) {
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [introOut],
+    [introOut, reduced, router.pathname],
   );
 
   const handleExit = useCallback(
@@ -113,6 +121,11 @@ function Layout({ children, layoutRef, mainRef, router }) {
         if (enterTimelineRef.current) enterTimelineRef.current.pause();
 
         lenis.stop();
+        if (reduced) {
+          setIsLoading(true);
+          lenis.scrollTo(0, { force: true, immediate: true });
+          return;
+        }
         if (isMenuOpen) {
           setIsMenuOpen(false);
         }
@@ -139,7 +152,7 @@ function Layout({ children, layoutRef, mainRef, router }) {
           }
 
           tl.to(
-            'header',
+            '#site-nav',
             {
               ease: 'power2.inOut',
               autoAlpha: 0,
@@ -150,7 +163,7 @@ function Layout({ children, layoutRef, mainRef, router }) {
                   x: '100%',
                   borderRadius: '1.3888888889vw',
                 });
-                gsap.set('header', {
+                gsap.set('#site-nav', {
                   left: 0,
                   top: 0,
                   scale: 1,
@@ -208,19 +221,19 @@ function Layout({ children, layoutRef, mainRef, router }) {
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [introOut, menuTime, isEntering],
+    [introOut, menuTime, isEntering, reduced],
   );
 
   return (
     <>
       <SwitchTransition>
         <ReactTransition
-          key={router.asPath}
+          key={router.asPath.split('#')[0]}
           in={false}
           unmountOnExit
           timeout={{
-            enter: introOut ? 4500 : 0,
-            exit: introOut ? 2550 : 0,
+            enter: introOut && !reduced ? 4500 : 0,
+            exit: introOut && !reduced ? 2550 : 0,
           }}
           onEnter={handleEnter}
           onExit={handleExit}
@@ -230,7 +243,7 @@ function Layout({ children, layoutRef, mainRef, router }) {
       </SwitchTransition>
 
       <PreFooter />
-      <footer className={styles.footer}>
+      <footer id="contact" tabIndex={-1} className={styles.footer}>
         <Footer />
       </footer>
     </>

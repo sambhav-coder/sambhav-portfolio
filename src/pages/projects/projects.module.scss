@@ -4,7 +4,7 @@
   position: relative;
   width: 100%;
   background-color: var(--white);
-  padding-top: calc(var(--layout-columns-gap) * 4);
+  padding-top: max(var(--nav-clear), calc(var(--layout-columns-gap) * 4));
   padding-bottom: calc(var(--layout-columns-gap) * 1);
   align-items: center;
 

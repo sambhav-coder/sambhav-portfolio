@@ -16,9 +16,9 @@ import { useStore } from '@src/store';
 import { useWindowSize } from '@darkroom.engineering/hamo';
 
 const seo = {
-  title: 'Your Name - Work',
+  title: 'Sambhav Yadav - Work',
   description: 'Selected projects, with the problem, the build and the outcome for each.',
-  keywords: ['Your Name', 'Work', 'Projects', 'Portfolio'],
+  keywords: ['Sambhav Yadav', 'Work', 'Projects', 'Portfolio'],
 };
 
 function Page() {

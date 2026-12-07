@@ -1,4 +1,5 @@
 import AppearTitle from '@src/components/animationComponents/appearTitle/Index';
+import profile from '@src/constants/profile';
 import Link from 'next/link';
 import LinkText from '@src/components/animationComponents/linkText/Index';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
@@ -17,10 +18,9 @@ import { useShallow } from 'zustand/react/shallow';
 import { useStore } from '@src/store';
 import { useWindowSize } from '@darkroom.engineering/hamo';
 
-const Time = dynamic(() => import('@src/components/dom/Time'), { ssr: false });
 const GoTop = dynamic(() => import('@src/components/dom/GoTop'), { ssr: false });
 
-const EMAIL = 'hello@example.com';
+const EMAIL = profile.email;
 
 // The social list is split across two columns so neither runs long.
 const CONNECT = footerLinks.slice(0, 4);
@@ -92,20 +92,21 @@ function Footer() {
         <div className={styles.top}>
           <div className={styles.brand}>
             <AppearTitle isFooter>
-              <h4 className={clsx(styles.wordmark, 'h4', 'bold')}>YOUR NAME</h4>
-              <div className={clsx(styles.brandDesc, 'p-x')}>One line describing what you do and who it is for.</div>
-              <div className={clsx(styles.brandMeta, 'p-xs')}>
-                CITY, COUNTRY · <Time />
-              </div>
+              <h4 className={clsx(styles.wordmark, 'h4', 'bold')}>{profile.name.toUpperCase()}</h4>
+              <div className={clsx(styles.brandDesc, 'p-x')}>{profile.description}</div>
             </AppearTitle>
           </div>
           <div className={styles.cta}>
             <AppearTitle isFooter>
               <h3 className={clsx(styles.ctaTitle, 'h3')}>Ready to build?</h3>
-              <Link aria-label="Send email" scroll={false} href={`mailto:${EMAIL}`} className={styles.ctaButton}>
-                <span className="p-x">Get in touch</span>
-                <span className={styles.ctaArrow}>&#8594;</span>
-              </Link>
+              {EMAIL ? (
+                <Link aria-label="Send email" scroll={false} href={`mailto:${EMAIL}`} className={styles.ctaButton}>
+                  <span className="p-x">Get in touch</span>
+                  <span className={styles.ctaArrow}>&#8594;</span>
+                </Link>
+              ) : (
+                <p className="prose">Contact details are not available yet.</p>
+              )}
             </AppearTitle>
           </div>
         </div>
@@ -116,26 +117,27 @@ function Footer() {
         <div className={styles.columns}>
           {renderColumn('SITEMAP', menuLinks.slice(0, -1))}
           {renderColumn('WORK', projectsLinks)}
-          {renderColumn('CONNECT', CONNECT, true)}
-          {renderColumn('ELSEWHERE', ELSEWHERE, true)}
-          <div className={styles.column}>
-            <AppearTitle isFooter>
-              <h6 className={clsx(styles.columnTitle, 'p-x')}>CONTACT</h6>
-              <div className={styles.linkTextContainer}>
-                <LinkText className={styles.linkText} title="Email" href={`mailto:${EMAIL}`}>
-                  <span className="footer">{EMAIL}</span>
-                </LinkText>
-              </div>
-              <div className={clsx(styles.availability, 'p-x')}>Currently available for new work</div>
-            </AppearTitle>
-          </div>
+          {CONNECT.length > 0 && renderColumn('CONNECT', CONNECT, true)}
+          {ELSEWHERE.length > 0 && renderColumn('ELSEWHERE', ELSEWHERE, true)}
+          {EMAIL && (
+            <div className={styles.column}>
+              <AppearTitle isFooter>
+                <h6 className={clsx(styles.columnTitle, 'p-x')}>CONTACT</h6>
+                <div className={styles.linkTextContainer}>
+                  <LinkText className={styles.linkText} title="Email" href={`mailto:${EMAIL}`}>
+                    <span className="footer">{EMAIL}</span>
+                  </LinkText>
+                </div>
+              </AppearTitle>
+            </div>
+          )}
         </div>
 
         <div className={styles.divider} />
 
         {/* bottom bar */}
         <div className={styles.bottom}>
-          <div className={clsx(styles.copyright, 'p-xs')}>© 2026 · Your Name · All Rights Reserved</div>
+          <div className={clsx(styles.copyright, 'p-xs')}>© 2026 · Sambhav Yadav · All Rights Reserved</div>
           <div className={styles.socialRow}>
             {footerLinks.map((link) => (
               <a key={link.title} href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.title} title={link.title} className={styles.socialButton}>

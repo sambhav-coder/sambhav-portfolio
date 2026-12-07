@@ -51,7 +51,7 @@ function About() {
       <div className={clsx(styles.nameContainer, 'layout-block-inner')}>
         <AppearTitle>
           <h1 className={clsx('h1', 'medium')}>Hey, My name&apos;s</h1>
-          <h1 className={clsx('h1', 'medium')}>Your Name!</h1>
+          <h1 className={clsx('h1', 'medium')}>Sambhav Yadav!</h1>
         </AppearTitle>
       </div>
 

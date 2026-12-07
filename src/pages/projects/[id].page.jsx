@@ -78,15 +78,15 @@ function Page({ id }) {
 
   const seo = useMemo(
     () => ({
-      title: `Your Name - ${currentProject.title}`,
+      title: `Sambhav Yadav - ${currentProject.title}`,
       description: `${currentProject.title} (${currentProject.date}): what I built at ${currentProject.company}, what it taught me, and how it shapes the way I operate today.`,
       keywords: [
         `${currentProject.title}`,
         `${currentProject.company}`,
-        `Your Name ${currentProject.title}`,
+        `Sambhav Yadav ${currentProject.title}`,
         `${currentProject.title} ${currentProject.date}`,
         `${currentProject.title} case study`,
-        'Your Name',
+        'Sambhav Yadav',
         'Portfolio',
         'Case Study',
       ],

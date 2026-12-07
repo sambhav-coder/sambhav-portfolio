@@ -11,11 +11,15 @@ import { easing } from 'maath';
 import { useFrame } from '@react-three/fiber';
 import useIsMobile from '@src/hooks/useIsMobile';
 
-const accents = ['#8A2BE2', '#FF1493', '#FFFF00', '#DC143C'];
+const accentTokens = ['--violet', '--lavender', '--iris'];
 
 const r = THREE.MathUtils.randFloatSpread;
 
 export default function FloatRigidBody({ totalCount, transparentCount }) {
+  const accents = useMemo(() => {
+    const theme = getComputedStyle(document.documentElement);
+    return accentTokens.map((token) => theme.getPropertyValue(token).trim());
+  }, []);
   const apiNormal = useRef(null);
   const apiTransparent = useRef(null);
   const sphereRef = useRef();
@@ -62,11 +66,11 @@ export default function FloatRigidBody({ totalCount, transparentCount }) {
     }
 
     return { factors, xFactors, yFactors, zFactors, normalInstances, transparentInstances, colors };
-  }, [isMobile, normalCount, totalCount]);
+  }, [isMobile, normalCount, totalCount, accents]);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentAccentIndex((prevIndex) => (prevIndex + 1) % accents.length);
+      setCurrentAccentIndex((prevIndex) => (prevIndex + 1) % accentTokens.length);
     }, 5000);
 
     return () => clearInterval(interval);

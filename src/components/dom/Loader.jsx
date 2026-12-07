@@ -1,3 +1,4 @@
+import profile from '@src/constants/profile';
 import SplitType from 'split-type';
 import clsx from 'clsx';
 import gsap from 'gsap';
@@ -19,8 +20,16 @@ function Loader() {
 
   useIsomorphicLayoutEffect(() => {
     let ctx;
-    if (!introOut) {
-      setIsAbout(router.asPath === '/about');
+    if (!introOut && lenis) {
+      setIsAbout(router.pathname === '/about');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gsap.set(root.current, { x: '-100%' });
+        gsap.set(['main', '#site-nav'], { autoAlpha: 1 });
+        setIntroOut(true);
+        setIsLoading(false);
+        lenis.start();
+        return undefined;
+      }
 
       ctx = gsap.context(() => {
         gsap.to(progressRef.current, {
@@ -32,7 +41,7 @@ function Loader() {
             innerText: 1,
           },
           onComplete: () => {
-            gsap.set('header', {
+            gsap.set('#site-nav', {
               autoAlpha: 0,
               ease: 'power2.inOut',
             });
@@ -120,7 +129,7 @@ function Loader() {
               duration: 0.5,
               height: '100%',
             });
-            gsap.to('header', {
+            gsap.to('#site-nav', {
               delay: 2.3,
               duration: 0.5,
               ease: 'power2.inOut',
@@ -153,11 +162,11 @@ function Loader() {
   }, [lenis, introOut]);
 
   return (
-    <div id="loader" ref={root} className={clsx(styles.root, 'layout-block-inner')}>
+    <div aria-hidden="true" id="loader" ref={root} className={clsx(styles.root, 'layout-block-inner')}>
       <div className={styles.innerContainer}>
         <div className={styles.fullNameContainer}>
           <h2 ref={fullNameRef} className={clsx(styles.fullName, 'h2')}>
-            {introOut ? 'Loading' : 'Your Name'}
+            {introOut ? 'Loading' : profile.name}
           </h2>
         </div>
 

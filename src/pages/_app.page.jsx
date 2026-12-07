@@ -54,9 +54,9 @@ function MyApp({ Component, pageProps, router }) {
   useIsomorphicLayoutEffect(() => {
     // eslint-disable-next-line no-shadow
     const lenis = new Lenis({
-      smoothWheel: true,
+      smoothWheel: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
       smoothTouch: true,
-      syncTouch: true,
+      syncTouch: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
       wrapper: mainRef.current || undefined,
       content: mainContainerRef.current || undefined,
     });
@@ -120,7 +120,7 @@ function MyApp({ Component, pageProps, router }) {
       <div ref={layoutRef} id="layout" className={styles.layout}>
         {canvasElements}
         <main ref={mainRef} className={styles.main}>
-          <div ref={mainContainerRef} id="mainContainer" className={styles.mainContainer}>
+          <div ref={mainContainerRef} id="mainContainer" tabIndex={-1} className={styles.mainContainer}>
             <Layout layoutRef={layoutRef} mainRef={mainRef} router={router}>
               <Component {...pageProps} />
             </Layout>

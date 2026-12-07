@@ -48,7 +48,7 @@ function Overview() {
             <h6 className={clsx(styles.paddingTop, 'h6')}>Third paragraph: what you are working on today, and</h6>
             <h6 className="h6">what you are looking for next.</h6>
             <h6 className={clsx(styles.paddingTop, 'h6')}>A closing line or call to action.</h6>
-            <h6 className={clsx(styles.paddingTop, 'h6')}>Your Name.</h6>
+            <h6 className={clsx(styles.paddingTop, 'h6')}>Sambhav Yadav.</h6>
           </AppearTitle>
         ) : (
           <AppearTitle key="mobile-overview">
@@ -58,7 +58,7 @@ function Overview() {
             <h6 className="h6">changed, and why you do what you do now.</h6>
             <h6 className={clsx(styles.paddingTop, 'h6')}>Third paragraph: what you are working on today.</h6>
             <h6 className={clsx(styles.paddingTop, 'h6')}>A closing line or call to action.</h6>
-            <h6 className={clsx(styles.paddingTop, 'h6')}>Your Name.</h6>
+            <h6 className={clsx(styles.paddingTop, 'h6')}>Sambhav Yadav.</h6>
           </AppearTitle>
         )}
       </div>
