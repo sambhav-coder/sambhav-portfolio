@@ -25,6 +25,30 @@ dd {
 body {
   font: 400 1rem/1.6 var(--body);
 }
+// The robot stage's deep-space backdrop shared by every page as a fixed layer
+// behind all content. Palette matches .stage in _immersive.scss (imported last).
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 14% 62%, #22d3ee2e, transparent 30%),
+    radial-gradient(ellipse at 41% 38%, #f472b633, transparent 27%),
+    radial-gradient(ellipse at 80% 100%, #8b5cf63d, transparent 45%),
+    radial-gradient(ellipse at 23% 44%, #29306d, transparent 49%),
+    #060a17;
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('/media/stars.svg') center/900px;
+  opacity: 0.68;
+}
 a,
 button {
   color: inherit;
@@ -430,7 +454,7 @@ dd {
   font-size: 1.05rem;
 }
 .skills {
-  background: linear-gradient(135deg, var(--plum), var(--midnight) 80%);
+  background: transparent;
 }
 .skills dl > div {
   transition: padding var(--transition);
@@ -484,9 +508,7 @@ dd {
 }
 footer {
   padding: var(--rhythm) 0 2rem;
-  background:
-    radial-gradient(ellipse at 85% 100%, #321857, transparent 65%),
-    var(--midnight);
+  background: transparent;
 }
 .email {
   margin: 2rem 0;
@@ -502,6 +524,26 @@ footer {
 }
 .subpage {
   padding-top: var(--nav-clear);
+}
+// Every page sits on the fixed deep-space backdrop, so the light editorial
+// sections become transparent dark panels instead of opaque ivory.
+.editorial-section,
+.cinematic-section {
+  background: transparent;
+  color: var(--snow);
+}
+.editorial-section[data-theme='light'],
+.cinematic-section[data-theme='light'],
+[data-theme='light'] .editorial-section,
+[data-theme='light'] .cinematic-section {
+  --paper: transparent;
+  --text: var(--snow);
+  --secondary: var(--mist);
+  --line: var(--hairline);
+  --accent: var(--lavender);
+  --panel: rgba(23, 16, 37, 0.55);
+  background: transparent;
+  color: var(--snow);
 }
 .case {
   padding: calc(var(--nav-clear) + 2rem) 0 var(--rhythm);
