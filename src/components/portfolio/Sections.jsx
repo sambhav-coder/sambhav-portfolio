@@ -119,7 +119,7 @@ export function Skills() {
           <TextGenerateEffect as="h2" className="section-heading">
             What I <em>practice.</em>
           </TextGenerateEffect>
-          <PixelFigure src="/media/sambhav-standing.webp" alt="Sambhav Yadav in a black suit and sunglasses" />
+          <PixelFigure src="/media/sambhav-standing.webp?v=2" alt="Sambhav Yadav in a black suit and sunglasses" />
         </div>
         <dl>
           {p.skills.map(([label, value]) => (

@@ -65,7 +65,7 @@ async function check(width, height, quiet = false, fallback = false) {
     await img.evaluate((el) => el.decode());
     await page.waitForTimeout(1250);
     const box = await img.boundingBox();
-    assert(Math.abs(box.width / box.height - 570 / 1050) < 0.01);
+    assert(Math.abs(box.width / box.height - 380 / 700) < 0.01);
     const sample = () => canvas.evaluate((el) => el.toDataURL().slice(-12000));
     const before = await sample();
     if (width < 600) await img.tap();

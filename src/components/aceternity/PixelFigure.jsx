@@ -201,7 +201,7 @@ export default function PixelFigure({ src, alt }) {
     <figure className={styles.figure}>
       <span className={styles.aura} aria-hidden="true" />
       <div className={`${styles.frame} ${painted ? styles.painted : ''}`} ref={wrapRef}>
-        <Image unoptimized ref={imgRef} src={src} alt={alt} width={570} height={1050} loading="lazy" decoding="async" />
+        <Image unoptimized ref={imgRef} src={src} alt={alt} width={380} height={700} loading="lazy" decoding="async" />
         <canvas ref={canvasRef} aria-hidden="true" />
       </div>
     </figure>
