@@ -1,10 +1,14 @@
-import Image from 'next/image';
+import Preview from '@src/components/portfolio/Preview';
+import { Milestone } from '@src/components/portfolio/Universe';
 import Link from 'next/link';
 import projects from '@src/constants/projects';
 import { ProjectLinks } from '@src/components/portfolio/Sections';
 
 export function getStaticPaths() {
-  return { paths: projects.map(({ id }) => ({ params: { id } })), fallback: false };
+  return {
+    paths: projects.map(({ id }) => ({ params: { id } })),
+    fallback: false,
+  };
 }
 export function getStaticProps({ params }) {
   const index = projects.findIndex(({ id }) => id === params.id);
@@ -29,8 +33,9 @@ export default function CaseStudy({ index }) {
           <p>{item.summary}</p>
           <ProjectLinks item={item} />
         </div>
-        <Image unoptimized priority src={`/media/${item.id}.svg`} width={800} height={540} alt="" />
+        <Preview key={item.id} item={item} detail />
       </div>
+      <Milestone item={item} />
       <dl>
         {[
           ['The problem', item.problem],

@@ -1,36 +1,43 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import { useMedia } from 'react-use';
-import p from '@src/constants/profile';
+import Guide from './Guide';
+import Resume from './Resume';
 import Boundary from './Boundary';
 
 const Robot = dynamic(() => import('./Robot'), { ssr: false });
 const chapters = [
-  ['Computer science student', 'Sambhav', 'Yadav', 'I solve problems with Java and explore mobile development through Flutter and Dart.'],
+  ['Computer science student', 'Sambhav', 'Yadav', 'I study computer science, solve problems in Java and co-founded Campus Ninja. I’m learning to build mobile apps with Flutter and Dart.'],
   ['Education', 'Studying', 'computer science.', 'I’m pursuing a B.Tech at ADGIPS, affiliated with GGSIPU. I started in 2024 and expect to graduate in 2028.'],
   ['Projects', 'Building for', 'real questions.', 'How can someone organize evidence of online harassment? How do pump settings affect a well? My projects explore both questions.'],
   ['Problem solving', 'Thinking in', 'algorithms.', 'I like breaking a problem into smaller steps, checking edge cases and comparing different solutions in Java.'],
   ['Currently learning', 'Moving to', 'mobile.', 'I’m learning Dart and Flutter to turn those problem-solving habits into apps people can use on their phones.'],
 ];
-export default function Hero() {
+export default function Hero({ still, setStill }) {
   const root = useRef(null);
   const progress = useRef(0);
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(false);
   const [enabled, setEnabled] = useState(false);
-  const [still, setStill] = useState(false);
+  const aim = useRef(null);
+  const [viewer, setViewer] = useState(false);
   const compact = useMedia('(max-width: 800px), (max-height: 590px), (prefers-reduced-motion: reduce)', true);
   const reduced = useMedia('(prefers-reduced-motion: reduce)', true);
   const simple = compact || still;
   useEffect(() => {
     const el = root.current;
+    let tested = false;
     const observer = new IntersectionObserver(([entry]) => {
       setVisible(entry.isIntersecting);
-      if (entry.isIntersecting) setEnabled(true);
+      if (!entry.isIntersecting || tested || reduced || still) return;
+      tested = true;
+      const gl = document.createElement('canvas').getContext('webgl2');
+      setEnabled(Boolean(gl));
+      gl?.getExtension('WEBGL_lose_context')?.loseContext();
     });
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [reduced, still]);
   useEffect(() => {
     const el = root.current;
     let last = -1;
@@ -56,19 +63,20 @@ export default function Hero() {
   const [label, first, last, copy] = chapters[index];
   return (
     <section className={still ? 'story still' : 'story'} ref={root} data-nav="Home" aria-label="Introduction">
-      <div className="stage">
+      <div className={visible ? 'stage present' : 'stage'}>
         <div className="stars" aria-hidden="true" />
         <div className="heroGrid">
-          <div className="orbit" role="img" aria-label="A waving robot with round glasses, swept hair and a black biker jacket">
+          <div className="orbit" role="group" aria-label="A waving robot with round glasses, swept hair and a black biker jacket">
             <div className="halo" />
             <div className="satellite" />
             <div className="poster" />
             {enabled && !reduced && !still && (
               <Boundary fallback={null}>
-                <Robot progress={progress} visible={visible} />
+                <Robot aim={aim} progress={progress} visible={visible} />
               </Boundary>
             )}
             <div className="platform" />
+            <Guide aim={aim} />
           </div>
           <div className="intro">
             <div key={index} className="chapter">
@@ -83,9 +91,10 @@ export default function Hero() {
               <a className="ui-button" href="#work">
                 Explore My Work <span aria-hidden="true">↗</span>
               </a>
-              <a className="ui-button outline" href={p.resumeUrl} download>
-                Download Resume ↓
-              </a>
+              <button type="button" className="ui-button outline" aria-haspopup="dialog" onClick={() => setViewer(true)}>
+                View resume ↗
+              </button>
+              {viewer && <Resume close={() => setViewer(false)} />}
             </div>
           </div>
         </div>

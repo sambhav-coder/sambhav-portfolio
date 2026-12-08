@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import p from '@src/constants/profile';
+import Preview from './Preview';
 
 function IntroFilm() {
   const [play, setPlay] = useState(false);
@@ -33,7 +34,7 @@ export function About() {
     <section id="about" data-nav="About" className="editorial-section" data-theme="light">
       <div className="container bio">
         <figure>
-          <Image src={p.portrait} width={900} height={1200} alt="Sambhav Yadav in a black jacket and round glasses" />
+          <Image src={p.portrait} width={900} height={1200} sizes="(max-width:800px) 90vw, 38vw" alt="Sambhav Yadav in a black jacket and round glasses" />
           <figcaption>
             Sambhav Yadav <span>ADGIPS / CSE</span>
           </figcaption>
@@ -43,7 +44,10 @@ export function About() {
           <h2 className="section-heading">
             Curious about <em>how things work.</em>
           </h2>
-          <p>I’m Sambhav, a computer science student at ADGIPS. I enjoy the moment a complicated problem starts to make sense on paper. Java is where I put those ideas to the test.</p>
+          <p>
+            I’m Sambhav, a computer science student at ADGIPS. I enjoy the moment a complicated problem starts to make sense on paper. I use Java to practice algorithms. My projects range from
+            organizing digital evidence in Cyber Sakhi to helping people explore a simulated oil well in Petro Forge.
+          </p>
           <p>Outside class, I co-founded Campus Ninja and lead the Emerging Tech Department at GDG on Campus. I’m currently learning how to build mobile apps with Flutter and Dart.</p>
           <IntroFilm />
         </div>
@@ -132,25 +136,30 @@ export function ProjectLinks({ item }) {
 }
 export function Work() {
   return (
-    <section className="editorial-section work" id="work" data-nav="Work">
+    <section className="editorial-section work" id="work" tabIndex={-1} data-nav="Work">
       <div className="container">
-        <small className="eyebrow">04 / Projects</small>
+        <small className="eyebrow">05 / Projects</small>
         <h2 className="section-heading">
           Selected <em>work.</em>
         </h2>
         {p.projects.map((item, i) => (
           <article key={item.id} className="project">
-            <Link className="art" href={`/projects/${item.id}`} aria-label={`Read about ${item.title}`}>
-              <Image unoptimized src={`/media/${item.id}.svg`} width={800} height={540} alt="" />
-            </Link>
+            <Preview item={item} />
             <div>
               <small className="eyebrow">
                 0{i + 1} / {item.field}
               </small>
               <h3>
-                <Link href={`/projects/${item.id}`}>{item.title} ↗</Link>
+                <Link className="cardTarget" href={`/projects/${item.id}`}>
+                  {item.title} ↗
+                </Link>
               </h3>
               <p>{item.summary}</p>
+              <details className="context">
+                <summary>Problem and my contribution</summary>
+                <p>{item.problem}</p>
+                <p>{item.contribution}</p>
+              </details>
               <div className="tags">
                 {[item.status, ...item.stack].map((tag) => (
                   <span className="badge" key={tag}>
@@ -175,10 +184,14 @@ export function Journey() {
       <section className="editorial-section">
         <div className="container columns">
           <div>
-            <small className="eyebrow">05 / Learning journey</small>
+            <small className="eyebrow">06 / Community</small>
             <h2 className="section-heading">
-              Learning <em>together.</em>
+              Beyond <em>the code.</em>
             </h2>
+            <p>
+              My Java coursework led me to think more carefully about algorithms and system design. Alongside projects like Cyber Sakhi and Petro Forge, I’ve found a place in two student communities.
+              My next focus is mobile development.
+            </p>
             <article className="role">
               <small>Certificate of completion</small>
               <h4>{p.certification.title}</h4>
@@ -209,7 +222,7 @@ export function Journey() {
       <section className="editorial-section academic">
         <div className="container columns">
           <div>
-            <small className="eyebrow">06 / Hackathons &amp; Achievements</small>
+            <small className="eyebrow">07 / Hackathons &amp; Achievements</small>
             <h2 className="section-heading">
               Hackathon <em>rounds.</em>
             </h2>

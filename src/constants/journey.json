@@ -1,0 +1,97 @@
+{
+  "introduction": "Hey! I'm Sambhav Yadav, a Computer Science undergraduate interested in software development, Java, Data Structures and Algorithms, and Flutter application development. I enjoy building technology-driven projects and exploring new ideas. I'm also the Co-Founder of Campus Ninja and the Emerging Tech Department Lead at Google Developer Groups on Campus.",
+  "projects": {
+    "cyber-sakhi": {
+      "slides": [
+        "Digital safety home",
+        "Recognizing online threats",
+        "Sakhi sign-in"
+      ],
+      "first": "2026-08-31T20:50:02Z",
+      "last": "2026-10-15T08:35:17Z",
+      "sha": "6f2a47c1d73843a14391ca1cdfc64beaeb2182c8"
+    },
+    "petro-forge": {
+      "slides": [
+        "Well simulation overview",
+        "Reservoir-to-pump model",
+        "Steam and pump modules"
+      ],
+      "first": "2026-09-29T07:14:13Z",
+      "last": "2026-10-15T10:59:20Z",
+      "sha": "b9dd65d59fc480f62527bc50ea905f73a9a790bc"
+    },
+    "campus-ninja": {
+      "slides": ["University notices", "Course notes", "Skills and mentorship"]
+    }
+  },
+  "stages": [
+    {
+      "label": "Java",
+      "title": "Java",
+      "status": "Course completed",
+      "detail": "Programming fundamentals, classes, objects and core Java.",
+      "color": "#fa9164",
+      "size": 56
+    },
+    {
+      "label": "Algorithms",
+      "title": "Data Structures & Algorithms",
+      "status": "Course completed",
+      "detail": "Arrays, strings, linked lists, stacks, queues, trees and graphs. I practice breaking problems down and comparing algorithms.",
+      "color": "#35d7ef",
+      "size": 74
+    },
+    {
+      "label": "Python",
+      "title": "Python",
+      "status": "Explored",
+      "detail": "Core language concepts and practical programming. Petro Forge is an example of a project with a Python backend.",
+      "color": "#9e84ff",
+      "size": 48,
+      "project": "petro-forge"
+    },
+    {
+      "label": "Core CS",
+      "title": "Computer Science Fundamentals",
+      "status": "Explored",
+      "detail": "Databases, networks, operating systems, object-oriented programming and system design. Cyber Sakhi connects these topics through sign-in and evidence storage.",
+      "color": "#f472b6",
+      "size": 88,
+      "project": "cyber-sakhi"
+    },
+    {
+      "label": "Dart",
+      "title": "Flutter & Dart Fundamentals",
+      "status": "Learning",
+      "detail": "I’m learning Dart, including control flow and null safety. My path covers variables, functions, classes and the difference between stateless and stateful Flutter widgets.",
+      "color": "#61e3ba",
+      "size": 58
+    },
+    {
+      "label": "Flutter UI",
+      "title": "Flutter UI Development",
+      "status": "Planned",
+      "detail": "Compose widgets into responsive layouts, connect screens with navigation and handle forms and user input.",
+      "color": "#f8c469",
+      "size": 70
+    },
+    {
+      "label": "App data",
+      "title": "Flutter Application Development",
+      "status": "Planned",
+      "detail": "Explore state management, REST APIs, JSON, local persistence and application architecture.",
+      "color": "#75aaff",
+      "size": 49
+    },
+    {
+      "label": "Shipping",
+      "title": "Building and Shipping Applications",
+      "status": "Planned",
+      "detail": "Practice testing, debugging, profiling, building and deploying mobile apps. Campus Ninja is a related community milestone. Its public website is linked below.",
+      "color": "#dc89ff",
+      "size": 78,
+      "project": "campus-ninja"
+    }
+  ]
+}

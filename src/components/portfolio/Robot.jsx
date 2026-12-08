@@ -1,4 +1,4 @@
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { RoundedBox } from '@react-three/drei';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -91,11 +91,22 @@ function Arm({ side: s, wrist }) {
   );
 }
 // Keep the rig local. A future skinned GLB can replace Character inside the same stage.
-function Character({ progress }) {
+function Character({ progress, aim }) {
   const body = useRef();
   const head = useRef();
   const eyes = useRef();
   const wrist = useRef();
+  const camera = useThree((state) => state.camera);
+  useEffect(() => {
+    aim.current = () =>
+      sides.map((side) => {
+        const point = eyes.current.localToWorld(new THREE.Vector3(side * 0.43, 0, 0)).project(camera);
+        return [(point.x + 1) * 50, (1 - point.y) * 50];
+      });
+    return () => {
+      aim.current = null;
+    };
+  }, [aim, camera]);
   useFrame(({ clock, pointer }) => {
     const t = clock.elapsedTime;
     const k = progress.current;
@@ -137,12 +148,21 @@ function Character({ progress }) {
   );
 }
 function Ready({ onReady }) {
+  const canvas = useThree((state) => state.gl.domElement);
   useEffect(() => {
-    onReady(true);
-  }, [onReady]);
+    const lost = () => onReady(false);
+    const restored = () => onReady(true);
+    restored();
+    canvas.addEventListener('webglcontextlost', lost);
+    canvas.addEventListener('webglcontextrestored', restored);
+    return () => {
+      canvas.removeEventListener('webglcontextlost', lost);
+      canvas.removeEventListener('webglcontextrestored', restored);
+    };
+  }, [canvas, onReady]);
   return null;
 }
-export default function Robot({ progress, visible }) {
+export default function Robot({ progress, visible, aim }) {
   const [ready, setReady] = useState(false);
   return (
     <div className={ready ? 'model ready' : 'model'} aria-hidden="true">
@@ -153,17 +173,15 @@ export default function Robot({ progress, visible }) {
         gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
         onCreated={({ gl }) => {
           gl.toneMapping = THREE.ACESFilmicToneMapping;
-          gl.domElement.addEventListener('webglcontextlost', () => setReady(false));
-          gl.domElement.addEventListener('webglcontextrestored', () => setReady(true));
         }}
         fallback={null}
       >
         <hemisphereLight intensity={1.65} color="#efeaff" groundColor="#8268c1" />
         <directionalLight position={[-3, 5, 5]} intensity={3.1} color="#fff3ec" />
-        <directionalLight position={[4, 1, -2]} intensity={8} color="#914aff" />
-        <directionalLight position={[-4, 2, -3]} intensity={5} color="#779aff" />
-        <pointLight position={[1, -1.8, 1.5]} intensity={4} color="#925cff" />
-        <Character progress={progress} />
+        <directionalLight position={[4, 1, -2]} intensity={8} color="#f472b6" />
+        <directionalLight position={[-4, 2, -3]} intensity={5} color="#22d3ee" />
+        <pointLight position={[1, -1.8, 1.5]} intensity={4} color="#8b5cf6" />
+        <Character aim={aim} progress={progress} />
         <Ready onReady={setReady} />
       </Canvas>
     </div>
