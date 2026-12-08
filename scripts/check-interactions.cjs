@@ -24,6 +24,13 @@ async function test(width, height, quiet = false, fallback = false) {
     // Record speech requests deterministically even on machines without installed voices.
     await page.addInitScript(() => {
       window.lines = [];
+      const NativeAudio = window.Audio;
+      window.Audio = class extends NativeAudio {
+        constructor(src) {
+          super(src);
+          window.introClip = this;
+        }
+      };
       speechSynthesis.speak = (line) => window.lines.push(line.text);
       speechSynthesis.cancel = () => window.lines.push('stop');
     });
@@ -52,8 +59,19 @@ async function test(width, height, quiet = false, fallback = false) {
     assert.deepEqual(await page.evaluate(() => window.lines), []);
     await loc('.botBody').click();
     assert.equal(await loc('dialog[open]').count(), 0);
+    if (data.recording) {
+      await page.waitForFunction(() => window.introClip?.currentTime > 0);
+      assert.equal(
+        await page.evaluate(() => window.introClip.currentSrc),
+        new URL(data.recording, base).href,
+      );
+    }
     await button('■ Stop voice').click();
+    if (data.recording)
+      assert(await page.evaluate(() => window.introClip.paused));
     await loc('.botHints button').first().click();
+    if (data.recording)
+      await page.waitForFunction(() => window.introClip?.currentTime > 0);
     await button('Stop introduction').click();
     assert.deepEqual(
       await page.evaluate(() => window.lines),

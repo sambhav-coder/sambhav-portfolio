@@ -1,6 +1,6 @@
 {
   "introduction": "Hey, I’m Sambhav Yadav. I’m a computer science undergraduate who loves building software. I practice data structures and algorithms in Java, and I’m learning to build mobile apps with Flutter. I also co-founded Campus Ninja, a community for engineering students, and I lead the Emerging Tech Department at Google Developer Groups on Campus at ADGIPS. Click my robot’s eyes to explore what I’ve built.",
-  "recording": null,
+  "recording": "/media/sambhav-introduction.mp3",
   "projects": {
     "cyber-sakhi": {
       "slides": [
