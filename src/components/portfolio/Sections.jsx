@@ -62,7 +62,7 @@ export function Education() {
           </h2>
           <h3>{p.degree}</h3>
           <p>
-            {p.school}
+            {p.school}, {p.location}
             <br />
             Affiliated with {p.university}
             <br />
@@ -112,6 +112,13 @@ export function Skills() {
 export function ProjectLinks({ item }) {
   return (
     <div className="buttons">
+      {p.leadership
+        .filter((row) => row.url === item.url)
+        .map((row) => (
+          <a key={row.linkedin} className="ui-button outline" href={row.linkedin}>
+            LinkedIn ↗
+          </a>
+        ))}
       {item.repo && (
         <a className="ui-button outline" href={item.repo}>
           GitHub ↗
@@ -172,10 +179,18 @@ export function Journey() {
             <h2 className="section-heading">
               Learning <em>together.</em>
             </h2>
-            <p>{p.course} I’m now exploring mobile interfaces with Flutter and Dart.</p>
+            <article className="role">
+              <small>Certificate of completion</small>
+              <h4>{p.certification.title}</h4>
+              <p>
+                {p.certification.issuer}
+                <br />
+                {p.certification.dates}
+              </p>
+            </article>
           </div>
           <div>
-            <h3>Campus leadership</h3>
+            <h3>Leadership &amp; Responsibility</h3>
             {p.leadership.map((row) => (
               <article className="role" key={row.name}>
                 <small>{row.role}</small>
@@ -194,7 +209,7 @@ export function Journey() {
       <section className="editorial-section academic">
         <div className="container columns">
           <div>
-            <small className="eyebrow">06 / Achievements</small>
+            <small className="eyebrow">06 / Hackathons &amp; Achievements</small>
             <h2 className="section-heading">
               Hackathon <em>rounds.</em>
             </h2>

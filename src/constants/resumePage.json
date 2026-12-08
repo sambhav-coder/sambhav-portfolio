@@ -1,212 +1,648 @@
 [
   {
     "text": "Sambhav Yadav",
-    "top": 3.3793,
-    "size": 3.8638,
-    "bold": true
+    "left": 34.40539,
+    "width": 31.18922,
+    "top": 5.13131,
+    "size": 4.73856
   },
   {
-    "text": "+91 9971880350 | sambhav67@gmail.com",
-    "top": 8.1341,
-    "size": 1.8815,
-    "bold": false
+    "text": "+91 9971880350",
+    "left": 13.14855,
+    "width": 11.80203,
+    "top": 9.22929,
+    "size": 1.73203,
+    "href": "tel:+919971880350",
+    "label": "Call Sambhav Yadav"
   },
   {
-    "text": "github.com/sambhav-coder",
-    "top": 10.0583,
-    "size": 1.8815,
-    "bold": false
+    "text": "   |   ",
+    "left": 24.95057,
+    "width": 2.94444,
+    "top": 9.22929,
+    "size": 1.73203
   },
   {
-    "text": "www.linkedin.com/in/sambhav-yadav-b61001323",
-    "top": 11.9826,
-    "size": 1.8815,
-    "bold": false
+    "text": "sambhav67@gmail.com",
+    "left": 27.89502,
+    "width": 16.84569,
+    "top": 9.22929,
+    "size": 1.73203,
+    "href": "mailto:sambhav67@gmail.com",
+    "label": "Email Sambhav Yadav"
+  },
+  {
+    "text": "   |   ",
+    "left": 44.7407,
+    "width": 2.94444,
+    "top": 9.22929,
+    "size": 1.73203
+  },
+  {
+    "text": "GitHub / sambhav-coder",
+    "left": 47.68515,
+    "width": 17.12454,
+    "top": 9.22929,
+    "size": 1.73203,
+    "href": "https://github.com/sambhav-coder",
+    "label": "Personal GitHub"
+  },
+  {
+    "text": "   |   ",
+    "left": 64.80969,
+    "width": 2.94444,
+    "top": 9.22929,
+    "size": 1.73203
+  },
+  {
+    "text": "LinkedIn / Sambhav Yadav",
+    "left": 67.75413,
+    "width": 19.09732,
+    "top": 9.22929,
+    "size": 1.73203,
+    "href": "https://www.linkedin.com/in/sambhav-yadav-b61001323",
+    "label": "Personal LinkedIn"
   },
   {
     "text": "PROFESSIONAL SUMMARY",
-    "top": 15.489,
-    "size": 2.0159,
+    "left": 5.88235,
+    "width": 26.41636,
+    "top": 11.97424,
+    "size": 1.97712,
     "bold": true
   },
   {
-    "text": "Computer science and engineering student focused on Java, data structures and algorithms. Currently",
-    "top": 18.1829,
-    "size": 1.8815,
-    "bold": false
+    "text": "Computer science undergraduate seeking a software development internship focused on mobile apps. I program in Java",
+    "left": 7.51634,
+    "width": 85.85752,
+    "top": 14.36364,
+    "size": 1.79739
   },
   {
-    "text": "learning Flutter and Dart for mobile application development.",
-    "top": 20.1071,
-    "size": 1.8815,
-    "bold": false
+    "text": "and Python and completed training in data structures, algorithms and system design at Coding Blocks. I’m learning",
+    "left": 7.51634,
+    "width": 82.87386,
+    "top": 16.08081,
+    "size": 1.79739
+  },
+  {
+    "text": "Flutter and Dart while contributing to projects in digital safety and engineering simulation.",
+    "left": 7.51634,
+    "width": 65.25049,
+    "top": 17.79798,
+    "size": 1.79739
   },
   {
     "text": "EDUCATION",
-    "top": 23.6135,
-    "size": 2.0159,
+    "left": 5.88235,
+    "width": 12.08221,
+    "top": 21.29242,
+    "size": 1.97712,
     "bold": true
+  },
+  {
+    "text": "Dr Akhilesh Das Gupta Institute of Professional Studies, Delhi",
+    "left": 7.51634,
+    "width": 50.38987,
+    "top": 23.61818,
+    "size": 1.89542,
+    "bold": true
+  },
+  {
+    "text": "2024–2028 (expected)",
+    "left": 77.9951,
+    "width": 16.12255,
+    "top": 23.68182,
+    "size": 1.79739
   },
   {
     "text": "Bachelor of Technology (B.Tech) in Computer Science and Engineering",
-    "top": 26.3075,
-    "size": 1.8815,
-    "bold": true
+    "left": 7.51634,
+    "width": 51.86716,
+    "top": 25.39899,
+    "size": 1.79739,
+    "italic": true
   },
   {
-    "text": "Dr. Akhilesh Das Gupta Institute of Professional Studies | 2024 - Expected 2028",
-    "top": 28.2317,
-    "size": 1.8815,
-    "bold": false
+    "text": "Overall CGPA: 8.9/10",
+    "left": 77.89265,
+    "width": 16.225,
+    "top": 25.39899,
+    "size": 1.79739,
+    "italic": true
   },
   {
     "text": "Affiliated with Guru Gobind Singh Indraprastha University (GGSIPU)",
-    "top": 30.156,
-    "size": 1.8815,
-    "bold": false
+    "left": 7.51634,
+    "width": 50.86961,
+    "top": 27.11616,
+    "size": 1.79739
   },
   {
-    "text": "Overall CGPA: 8.9/10 | Previous semester SGPA: 9.7/10",
-    "top": 32.0802,
-    "size": 1.8815,
-    "bold": false
+    "text": "Previous semester SGPA: 9.7/10",
+    "left": 70.55572,
+    "width": 23.56193,
+    "top": 27.11616,
+    "size": 1.79739,
+    "italic": true
   },
   {
     "text": "TECHNICAL SKILLS",
-    "top": 35.5866,
-    "size": 2.0159,
+    "left": 5.88235,
+    "width": 19.61109,
+    "top": 30.61061,
+    "size": 1.97712,
     "bold": true
   },
   {
-    "text": "Programming: Java",
-    "top": 38.2805,
-    "size": 1.8815,
-    "bold": false
+    "text": "Programming languages:",
+    "left": 7.51634,
+    "width": 19.42075,
+    "top": 33.0,
+    "size": 1.79739,
+    "bold": true
   },
   {
-    "text": "Computer science fundamentals: Data structures and algorithms",
-    "top": 40.2048,
-    "size": 1.8815,
-    "bold": false
+    "text": "Java, Python",
+    "left": 27.59069,
+    "width": 9.18644,
+    "top": 33.0,
+    "size": 1.79739
   },
   {
-    "text": "Currently learning: Flutter and Dart for mobile development",
-    "top": 42.129,
-    "size": 1.8815,
-    "bold": false
+    "text": "Core computer science:",
+    "left": 7.51634,
+    "width": 18.06732,
+    "top": 34.71717,
+    "size": 1.79739,
+    "bold": true
   },
   {
-    "text": "Coursework at Coding Blocks, Noida covered Java, data structures and algorithms.",
-    "top": 44.0533,
-    "size": 1.8815,
-    "bold": false
+    "text": "Data Structures and Algorithms, Object-Oriented Programming (OOP), Database",
+    "left": 26.23725,
+    "width": 58.45458,
+    "top": 34.71717,
+    "size": 1.79739
+  },
+  {
+    "text": "Management Systems (DBMS), Operating Systems, Computer Networks, System Design Fundamentals",
+    "left": 7.51634,
+    "width": 74.88807,
+    "top": 36.43434,
+    "size": 1.79739
+  },
+  {
+    "text": "Mobile development:",
+    "left": 7.51634,
+    "width": 16.225,
+    "top": 38.15152,
+    "size": 1.79739,
+    "bold": true
+  },
+  {
+    "text": "Flutter and Dart (currently learning), including Dart control flow and null safety",
+    "left": 24.39493,
+    "width": 57.60621,
+    "top": 38.15152,
+    "size": 1.79739
+  },
+  {
+    "text": "Development tools:",
+    "left": 7.51634,
+    "width": 14.72598,
+    "top": 39.86869,
+    "size": 1.79739,
+    "bold": true
+  },
+  {
+    "text": "Git, GitHub, VS Code, Android Studio",
+    "left": 22.89592,
+    "width": 28.06078,
+    "top": 39.86869,
+    "size": 1.79739
   },
   {
     "text": "PROJECTS",
-    "top": 47.5597,
-    "size": 2.0159,
+    "left": 5.88235,
+    "width": 10.32652,
+    "top": 43.36313,
+    "size": 1.97712,
     "bold": true
   },
   {
-    "text": "Cyber Sakhi | github.com/sambhav-coder/cyber-sakhi",
-    "top": 50.2738,
-    "size": 1.8479,
+    "text": "Cyber Sakhi",
+    "left": 7.51634,
+    "width": 10.3385,
+    "top": 45.66768,
+    "size": 1.9281,
     "bold": true
   },
   {
-    "text": "A digital safety companion for reviewing suspicious messages and organizing evidence of online",
-    "top": 52.1541,
-    "size": 1.8815,
-    "bold": false
+    "text": " — Digital safety companion",
+    "left": 17.85484,
+    "width": 20.66993,
+    "top": 45.75253,
+    "size": 1.79739,
+    "italic": true
   },
   {
-    "text": "harassment. Worked on Gmail sign-in callback configuration and fixes to the voice interaction flow.",
-    "top": 54.0783,
-    "size": 1.8815,
-    "bold": false
+    "text": "GitHub",
+    "left": 80.30127,
+    "width": 5.19608,
+    "top": 45.79495,
+    "size": 1.73203,
+    "href": "https://github.com/sambhav-coder/cyber-sakhi",
+    "label": "Cyber Sakhi repository"
   },
   {
-    "text": "Petro Forge | github.com/sambhav-coder/Petro_Forge",
-    "top": 56.6167,
-    "size": 1.8479,
+    "text": "   |   ",
+    "left": 85.49735,
+    "width": 2.94444,
+    "top": 45.79495,
+    "size": 1.73203
+  },
+  {
+    "text": "Website",
+    "left": 88.4418,
+    "width": 5.67585,
+    "top": 45.79495,
+    "size": 1.73203,
+    "href": "https://cyber-sakhi-sooty.vercel.app",
+    "label": "Cyber Sakhi website"
+  },
+  {
+    "text": "–",
+    "left": 8.98693,
+    "width": 0.89869,
+    "top": 47.4697,
+    "size": 1.79739
+  },
+  {
+    "text": "Helps users review suspicious messages and organize evidence of online harassment.",
+    "left": 10.94771,
+    "width": 61.24771,
+    "top": 47.4697,
+    "size": 1.79739
+  },
+  {
+    "text": "–",
+    "left": 8.98693,
+    "width": 0.89869,
+    "top": 49.18687,
+    "size": 1.79739
+  },
+  {
+    "text": "Configured the Gmail sign-in callback and fixed issues in the voice interaction flow.",
+    "left": 10.94771,
+    "width": 60.75343,
+    "top": 49.18687,
+    "size": 1.79739
+  },
+  {
+    "text": "Petro Forge",
+    "left": 7.51634,
+    "width": 9.7967,
+    "top": 51.45051,
+    "size": 1.9281,
     "bold": true
   },
   {
-    "text": "A digital twin for exploring how steam cycles and pump settings affect heavy-oil production.",
-    "top": 58.497,
-    "size": 1.8815,
-    "bold": false
+    "text": " — Heavy-oil well digital twin",
+    "left": 17.31304,
+    "width": 21.71961,
+    "top": 51.53535,
+    "size": 1.79739,
+    "italic": true
   },
   {
-    "text": "Contributed to the narrated well walkthrough, including chapter navigation and synchronization",
-    "top": 60.4212,
-    "size": 1.8815,
-    "bold": false
+    "text": "GitHub",
+    "left": 80.30127,
+    "width": 5.19608,
+    "top": 51.57778,
+    "size": 1.73203,
+    "href": "https://github.com/sambhav-coder/Petro_Forge",
+    "label": "Petro Forge repository"
   },
   {
-    "text": "between the narration and inspection panels.",
-    "top": 62.3455,
-    "size": 1.8815,
-    "bold": false
+    "text": "   |   ",
+    "left": 85.49735,
+    "width": 2.94444,
+    "top": 51.57778,
+    "size": 1.73203
   },
   {
-    "text": "LEADERSHIP",
-    "top": 66.4458,
-    "size": 2.0159,
+    "text": "Website",
+    "left": 88.4418,
+    "width": 5.67585,
+    "top": 51.57778,
+    "size": 1.73203,
+    "href": "https://petro-forge.vercel.app",
+    "label": "Petro Forge website"
+  },
+  {
+    "text": "–",
+    "left": 8.98693,
+    "width": 0.89869,
+    "top": 53.25253,
+    "size": 1.79739
+  },
+  {
+    "text": "Simulates how steam cycles and pump settings affect heavy-oil production.",
+    "left": 10.94771,
+    "width": 54.21454,
+    "top": 53.25253,
+    "size": 1.79739
+  },
+  {
+    "text": "–",
+    "left": 8.98693,
+    "width": 0.89869,
+    "top": 54.9697,
+    "size": 1.79739
+  },
+  {
+    "text": "Improved chapter navigation in the narrated well walkthrough and synchronized inspection panels with the",
+    "left": 10.94771,
+    "width": 76.92451,
+    "top": 54.9697,
+    "size": 1.79739
+  },
+  {
+    "text": "narration.",
+    "left": 10.94771,
+    "width": 6.93791,
+    "top": 56.68687,
+    "size": 1.79739
+  },
+  {
+    "text": "Campus Ninja",
+    "left": 7.51634,
+    "width": 11.94461,
+    "top": 58.95051,
+    "size": 1.9281,
     "bold": true
   },
   {
-    "text": "Co-Founder | Campus Ninja",
-    "top": 69.1599,
-    "size": 1.8479,
+    "text": " — Student learning platform, Co-Founder",
+    "left": 19.46095,
+    "width": 30.85572,
+    "top": 59.03535,
+    "size": 1.79739,
+    "italic": true
+  },
+  {
+    "text": "Website",
+    "left": 79.14775,
+    "width": 5.67585,
+    "top": 59.07778,
+    "size": 1.73203,
+    "href": "https://campusninja.in",
+    "label": "Campus Ninja website"
+  },
+  {
+    "text": "   |   ",
+    "left": 84.82359,
+    "width": 2.94444,
+    "top": 59.07778,
+    "size": 1.73203
+  },
+  {
+    "text": "LinkedIn",
+    "left": 87.76804,
+    "width": 6.34961,
+    "top": 59.07778,
+    "size": 1.73203,
+    "href": "https://www.linkedin.com/company/campusninja",
+    "label": "Campus Ninja on LinkedIn"
+  },
+  {
+    "text": "–",
+    "left": 8.98693,
+    "width": 0.89869,
+    "top": 60.75253,
+    "size": 1.79739
+  },
+  {
+    "text": "Connects engineering students with course notes, academic guidance, learning roadmaps and mentorship.",
+    "left": 10.94771,
+    "width": 75.87663,
+    "top": 60.75253,
+    "size": 1.79739
+  },
+  {
+    "text": "LEADERSHIP & RESPONSIBILITY",
+    "left": 5.88235,
+    "width": 32.2983,
+    "top": 64.24697,
+    "size": 1.97712,
     "bold": true
   },
   {
-    "text": "Co-founded a student community and platform for engineering notes, learning roadmaps and",
-    "top": 71.0402,
-    "size": 1.8815,
-    "bold": false
-  },
-  {
-    "text": "mentorship. campusninja.in",
-    "top": 72.9644,
-    "size": 1.8815,
-    "bold": false
-  },
-  {
-    "text": "Emerging Tech Department Lead | Google Developer Groups on Campus — ADGIPS",
-    "top": 75.384,
-    "size": 1.8479,
+    "text": "Emerging Tech Department Lead",
+    "left": 7.51634,
+    "width": 27.32255,
+    "top": 66.57273,
+    "size": 1.89542,
     "bold": true
   },
   {
-    "text": "Lead the emerging technology department in the student developer community at ADGIPS.",
-    "top": 77.2643,
-    "size": 1.8815,
-    "bold": false
+    "text": "LinkedIn",
+    "left": 87.76804,
+    "width": 6.34961,
+    "top": 66.67879,
+    "size": 1.73203,
+    "href": "https://www.linkedin.com/company/gdgadgips/posts/?feedView=all",
+    "label": "Google Developer Groups on Campus (GDGC), ADGIPS on LinkedIn"
   },
   {
-    "text": "ACHIEVEMENTS",
-    "top": 81.2458,
-    "size": 2.0159,
+    "text": "Google Developer Groups on Campus (GDGC), ADGIPS",
+    "left": 7.51634,
+    "width": 41.58252,
+    "top": 68.35354,
+    "size": 1.79739,
+    "italic": true
+  },
+  {
+    "text": "Current",
+    "left": 88.42533,
+    "width": 5.69232,
+    "top": 68.35354,
+    "size": 1.79739,
+    "italic": true
+  },
+  {
+    "text": "–",
+    "left": 8.98693,
+    "width": 0.89869,
+    "top": 70.07071,
+    "size": 1.79739
+  },
+  {
+    "text": "Lead emerging technology activities within the campus developer community.",
+    "left": 10.94771,
+    "width": 56.46127,
+    "top": 70.07071,
+    "size": 1.79739
+  },
+  {
+    "text": "Co-Founder",
+    "left": 7.51634,
+    "width": 9.89791,
+    "top": 72.22929,
+    "size": 1.89542,
     "bold": true
   },
   {
-    "text": "Smart India Hackathon 2026 | Cleared the internal round.",
-    "top": 83.9397,
-    "size": 1.8815,
-    "bold": false
+    "text": "Website",
+    "left": 79.14775,
+    "width": 5.67585,
+    "top": 72.33535,
+    "size": 1.73203,
+    "href": "https://campusninja.in",
+    "label": "Campus Ninja website"
   },
   {
-    "text": "Code Fusion 2026 | Participated in the semifinal round.",
-    "top": 85.864,
-    "size": 1.8815,
-    "bold": false
+    "text": "   |   ",
+    "left": 84.82359,
+    "width": 2.94444,
+    "top": 72.33535,
+    "size": 1.73203
   },
   {
-    "text": "ForkIt — Foodoscope | Participated in the offline finale.",
-    "top": 87.7882,
-    "size": 1.8815,
-    "bold": false
+    "text": "LinkedIn",
+    "left": 87.76804,
+    "width": 6.34961,
+    "top": 72.33535,
+    "size": 1.73203,
+    "href": "https://www.linkedin.com/company/campusninja",
+    "label": "Campus Ninja on LinkedIn"
+  },
+  {
+    "text": "Campus Ninja",
+    "left": 7.51634,
+    "width": 10.33676,
+    "top": 74.0101,
+    "size": 1.79739,
+    "italic": true
+  },
+  {
+    "text": "Current",
+    "left": 88.42533,
+    "width": 5.69232,
+    "top": 74.0101,
+    "size": 1.79739,
+    "italic": true
+  },
+  {
+    "text": "–",
+    "left": 8.98693,
+    "width": 0.89869,
+    "top": 75.72727,
+    "size": 1.79739
+  },
+  {
+    "text": "Co-founded a campus community to help engineering students find study materials and academic guidance.",
+    "left": 10.94771,
+    "width": 77.47631,
+    "top": 75.72727,
+    "size": 1.79739
+  },
+  {
+    "text": "HACKATHONS & ACHIEVEMENTS",
+    "left": 5.88235,
+    "width": 33.17417,
+    "top": 79.22172,
+    "size": 1.97712,
+    "bold": true
+  },
+  {
+    "text": "Smart India Hackathon (SIH)",
+    "left": 7.51634,
+    "width": 23.85618,
+    "top": 81.56869,
+    "size": 1.86275,
+    "bold": true
+  },
+  {
+    "text": "Cleared the internal selection round.",
+    "left": 35.29412,
+    "width": 26.10703,
+    "top": 81.61111,
+    "size": 1.79739
+  },
+  {
+    "text": "2026",
+    "left": 90.52288,
+    "width": 3.59477,
+    "top": 81.61111,
+    "size": 1.79739
+  },
+  {
+    "text": "Code Fusion",
+    "left": 7.51634,
+    "width": 9.98804,
+    "top": 83.28586,
+    "size": 1.86275,
+    "bold": true
+  },
+  {
+    "text": "Participated in the semifinal round.",
+    "left": 35.29412,
+    "width": 25.31078,
+    "top": 83.32828,
+    "size": 1.79739
+  },
+  {
+    "text": "2026",
+    "left": 90.52288,
+    "width": 3.59477,
+    "top": 83.32828,
+    "size": 1.79739
+  },
+  {
+    "text": "Fork It — Foodoscope",
+    "left": 7.51634,
+    "width": 17.85069,
+    "top": 85.00303,
+    "size": 1.86275,
+    "bold": true
+  },
+  {
+    "text": "Participated in the offline finale round.",
+    "left": 35.29412,
+    "width": 27.95474,
+    "top": 85.04545,
+    "size": 1.79739
+  },
+  {
+    "text": "CERTIFICATION",
+    "left": 5.88235,
+    "width": 16.14717,
+    "top": 88.5399,
+    "size": 1.97712,
+    "bold": true
+  },
+  {
+    "text": "Master Data Structures and Algorithms using Java & System Design",
+    "left": 7.51634,
+    "width": 54.68833,
+    "top": 90.88687,
+    "size": 1.86275,
+    "bold": true
+  },
+  {
+    "text": "March 2025 – August 2025",
+    "left": 74.3482,
+    "width": 19.76944,
+    "top": 90.92929,
+    "size": 1.79739
+  },
+  {
+    "text": "Coding Blocks, Noida — Certificate of Completion",
+    "left": 7.51634,
+    "width": 36.69902,
+    "top": 92.64646,
+    "size": 1.79739,
+    "italic": true
   }
 ]

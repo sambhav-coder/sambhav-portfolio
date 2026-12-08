@@ -57,12 +57,20 @@ export default function Resume({ close }) {
             </object>
           ) : (
             <div className="paper">
-              <Image unoptimized loading="eager" src="/resume/page.webp" width={1485} height={2100} alt="" />
-              {page.map(({ text, top, size, bold }) => (
-                <span key={top} style={{ top: `${top}%`, fontSize: `${size}cqw`, fontWeight: bold ? 700 : 400 }}>
-                  {text}
-                </span>
-              ))}
+              <Image unoptimized loading="eager" src="/resume/page.webp" width={1700} height={2200} alt="" />
+              {page.map(({ text, top, left, width, size, bold, italic, href, label }) => {
+                const style = { top: `${top}%`, left: `${left}%`, width: `${width}%`, fontSize: `${size}cqw`, fontWeight: bold ? 700 : 400, fontStyle: italic ? 'italic' : 'normal' };
+                const key = `${top}-${left}`;
+                return href ? (
+                  <a key={key} style={style} href={href} aria-label={label} target="_blank" rel="noreferrer">
+                    {text}
+                  </a>
+                ) : (
+                  <span key={key} style={style}>
+                    {text}
+                  </span>
+                );
+              })}
             </div>
           )}
         </div>

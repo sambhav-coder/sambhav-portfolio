@@ -739,16 +739,22 @@ body:has(dialog[open]) {
   container-type: inline-size;
   background: white;
 }
-.paper span {
+.paper :is(span, a) {
   position: absolute;
-  left: 7.223%;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Times New Roman', Times, serif;
   line-height: 1;
   white-space: pre;
   color: transparent;
   cursor: text;
 }
-.paper span::selection {
+.paper a {
+  cursor: pointer;
+}
+.paper a:focus-visible {
+  outline: 2px solid #59369c;
+  outline-offset: 1px;
+}
+.paper :is(span, a)::selection {
   background: #8855ff55;
   color: transparent;
 }

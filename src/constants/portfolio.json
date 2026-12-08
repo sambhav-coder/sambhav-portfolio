@@ -8,8 +8,8 @@
   "portrait": "/media/sambhav.webp",
   "video": null,
   "captions": null,
-  "description": "Computer science and engineering student focused on Java, data structures and algorithms. Currently learning Flutter and Dart for mobile application development.",
-  "school": "Dr. Akhilesh Das Gupta Institute of Professional Studies",
+  "description": "Computer science undergraduate seeking a software development internship focused on mobile apps. I program in Java and Python and completed training in data structures, algorithms and system design at Coding Blocks. I’m learning Flutter and Dart while contributing to projects in digital safety and engineering simulation.",
+  "school": "Dr Akhilesh Das Gupta Institute of Professional Studies",
   "university": "Guru Gobind Singh Indraprastha University (GGSIPU)",
   "degree": "Bachelor of Technology (B.Tech) in Computer Science and Engineering",
   "years": "2024–2028",
@@ -17,47 +17,50 @@
   "sgpa": "9.7/10",
   "skills": [
     [
-      "Programming",
-      "Java"
+      "Programming languages",
+      "Java, Python"
     ],
     [
-      "Computer science fundamentals",
-      "Data structures and algorithms"
+      "Core computer science",
+      "Data Structures and Algorithms, Object-Oriented Programming (OOP), Database Management Systems (DBMS), Operating Systems, Computer Networks, System Design Fundamentals"
     ],
     [
-      "Currently learning",
-      "Flutter and Dart for mobile development"
+      "Mobile development",
+      "Flutter and Dart (currently learning), including Dart control flow and null safety"
+    ],
+    [
+      "Development tools",
+      "Git, GitHub, VS Code, Android Studio"
     ]
   ],
-  "course": "Coursework at Coding Blocks, Noida covered Java, data structures and algorithms.",
   "leadership": [
+    {
+      "role": "Emerging Tech Department Lead",
+      "name": "Google Developer Groups on Campus (GDGC), ADGIPS",
+      "detail": "Lead emerging technology activities within the campus developer community.",
+      "linkedin": "https://www.linkedin.com/company/gdgadgips/posts/?feedView=all"
+    },
     {
       "role": "Co-Founder",
       "name": "Campus Ninja",
-      "detail": "Co-founded a student community and platform for engineering notes, learning roadmaps and mentorship.",
+      "detail": "Co-founded a campus community to help engineering students find study materials and academic guidance.",
       "url": "https://campusninja.in",
       "linkedin": "https://www.linkedin.com/company/campusninja",
       "email": "campusninjaofficial@gmail.com"
-    },
-    {
-      "role": "Emerging Tech Department Lead",
-      "name": "Google Developer Groups on Campus — ADGIPS",
-      "detail": "Lead the emerging technology department in the student developer community at ADGIPS.",
-      "linkedin": "https://www.linkedin.com/company/gdgadgips/posts/?feedView=all"
     }
   ],
   "achievements": [
     [
-      "Smart India Hackathon 2026",
-      "Cleared the internal round."
+      "Smart India Hackathon (SIH) 2026",
+      "Cleared the internal selection round."
     ],
     [
       "Code Fusion 2026",
       "Participated in the semifinal round."
     ],
     [
-      "ForkIt — Foodoscope",
-      "Participated in the offline finale."
+      "Fork It — Foodoscope",
+      "Participated in the offline finale round."
     ]
   ],
   "projects": [
@@ -66,10 +69,10 @@
       "title": "Cyber Sakhi",
       "field": "Digital safety",
       "status": "Prototype",
-      "summary": "A digital safety companion for reviewing suspicious messages and organizing evidence of online harassment.",
+      "summary": "Helps users review suspicious messages and organize evidence of online harassment.",
       "problem": "When someone receives a threatening message, it can be hard to assess the risk and keep related evidence together.",
       "workflow": "The message analysis endpoint checks submitted text for threat indicators. A separate evidence locker supports encrypted records, and case views organize material for review.",
-      "contribution": "I worked on Gmail sign-in callback configuration and fixes to the voice interaction flow.",
+      "contribution": "I configured the Gmail sign-in callback and fixed issues in the voice interaction flow.",
       "limit": "Threat indicators need human review. Use sample data when exploring the prototype.",
       "stack": [
         "Next.js",
@@ -77,17 +80,18 @@
         "Supabase"
       ],
       "repo": "https://github.com/sambhav-coder/cyber-sakhi",
-      "url": "https://cyber-sakhi-sooty.vercel.app"
+      "url": "https://cyber-sakhi-sooty.vercel.app",
+      "subtitle": "Digital safety companion"
     },
     {
       "id": "petro-forge",
       "title": "Petro Forge",
       "field": "Engineering simulation",
       "status": "Prototype",
-      "summary": "A digital twin for exploring how steam cycles and pump settings affect heavy-oil production.",
+      "summary": "Simulates how steam cycles and pump settings affect heavy-oil production.",
       "problem": "Steam changes how easily oil flows into a well. Pump settings determine how much of that inflow reaches the surface. Changing either affects the other.",
       "workflow": "The simulator connects cyclic steam stimulation (CSS) and sucker rod pumping (SRP). It compares production, energy use and mechanical risk across scenarios.",
-      "contribution": "I contributed to the narrated well walkthrough, including chapter navigation and synchronization between the narration and inspection panels.",
+      "contribution": "I improved chapter navigation in the narrated well walkthrough and synchronized inspection panels with the narration.",
       "limit": "The simulator illustrates trade-offs under model assumptions. Its outputs are estimates and it does not control field equipment.",
       "stack": [
         "Python",
@@ -95,21 +99,29 @@
         "Next.js"
       ],
       "repo": "https://github.com/sambhav-coder/Petro_Forge",
-      "url": "https://petro-forge.vercel.app"
+      "url": "https://petro-forge.vercel.app",
+      "subtitle": "Heavy-oil well digital twin"
     },
     {
       "id": "campus-ninja",
       "title": "Campus Ninja",
       "field": "Student community",
       "status": "Public platform",
-      "summary": "A campus community that brings engineering notes, learning roadmaps and mentorship together.",
+      "summary": "Connects engineering students with course notes, academic guidance, learning roadmaps and mentorship.",
       "problem": "Students often have to switch between university notices, course material and informal advice to plan what to study next.",
       "workflow": "The public platform organizes engineering study material, links to university notices and offers routes into skills and mentorship resources.",
-      "contribution": "I co-founded Campus Ninja, a student-focused campus community and learning platform.",
+      "contribution": "I am a co-founder of Campus Ninja.",
       "limit": "The project source is private. This overview covers the public student experience.",
       "stack": [],
-      "url": "https://campusninja.in"
+      "url": "https://campusninja.in",
+      "subtitle": "Student learning platform, Co-Founder"
     }
   ],
-  "script": "Hi, I’m Sambhav Yadav. I’m studying computer science and engineering at Dr. Akhilesh Das Gupta Institute of Professional Studies, and I expect to graduate in 2028. I enjoy working through data structures and algorithms in Java. Right now, I’m learning Flutter and Dart to build mobile apps. Two projects show how different the problems I work on can be. Cyber Sakhi helps people review suspicious messages and organize digital evidence. Petro Forge simulates how steam and pump settings affect oil production. I also co-founded Campus Ninja, a community for engineering students, and I lead the Emerging Tech Department at Google Developer Groups on Campus at ADGIPS. In 2026, I cleared the internal round of Smart India Hackathon. Thanks for getting to know me. If you’d like to talk about a project or learn together, I’d love to hear from you."
+  "script": "Hi, I’m Sambhav Yadav. I’m studying computer science and engineering at Dr. Akhilesh Das Gupta Institute of Professional Studies, and I expect to graduate in 2028. I enjoy working through data structures and algorithms in Java. Right now, I’m learning Flutter and Dart to build mobile apps. Two projects show how different the problems I work on can be. Cyber Sakhi helps people review suspicious messages and organize digital evidence. Petro Forge simulates how steam and pump settings affect oil production. I also co-founded Campus Ninja, a community for engineering students, and I lead the Emerging Tech Department at Google Developer Groups on Campus at ADGIPS. In 2026, I cleared the internal round of Smart India Hackathon. Thanks for getting to know me. If you’d like to talk about a project or learn together, I’d love to hear from you.",
+  "location": "Delhi",
+  "certification": {
+    "title": "Master Data Structures and Algorithms using Java & System Design",
+    "issuer": "Coding Blocks, Noida",
+    "dates": "March 2025 – August 2025"
+  }
 }
