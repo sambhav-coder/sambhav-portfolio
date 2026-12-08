@@ -1,11 +1,22 @@
 // Shared styles for the Aceternity adaptations (imported last so it wins over
 // the section styles it refines).
 //
-// Education "sticker desk" — the drag target area for the decorative stickers.
-.desk {
-  position: relative;
-  min-height: 15rem;
-  margin-top: 1.75rem;
+.float-field {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1rem;
+  align-items: center;
+  justify-items: center;
+  margin: 2.75rem 0 1.5rem;
+  max-width: 33rem;
+}
+.float-field > :nth-child(even) {
+  margin-top: 1.35rem;
+}
+@media (max-width: 400px) {
+  .float-field {
+    gap: 1.6rem 0.4rem;
+  }
 }
 // Skills — each definition row is a spotlight card in a responsive grid.
 .skills dl {

@@ -50,6 +50,9 @@ for (const [i, item] of profile.projects.entries()) {
 }
 for (const path of [
   profile.portrait,
+  journey.recording,
+  '/media/orbits.webp',
+  '/media/sambhav-standing.webp',
   '/media/intro.webp',
   '/media/robot.svg',
   '/resume/page.webp',

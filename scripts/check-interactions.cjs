@@ -104,7 +104,8 @@ async function test(width, height, quiet = false, fallback = false) {
       'robot, speech requests, laser navigation and PDF passed',
     );
     await center('.sky');
-    if (!quiet && width > 600) await button('Pause orbits').click();
+    if (!fallback) await loc('.systemView.live').waitFor({ timeout: 30000 });
+    if (!quiet && !fallback) await button('Pause orbits').click();
     for (const [i, s] of data.stages.entries()) {
       await loc('.sky [aria-controls]').nth(i).click();
       assert.equal(await loc('#stage-detail h3').innerText(), s.title);
@@ -126,10 +127,10 @@ async function test(width, height, quiet = false, fallback = false) {
         await shot('map');
       }
     }
-    await center('.project:first-of-type');
+    await center('.project-card:first-of-type');
     await shot('work');
     for (const [i, item] of profile.projects.entries()) {
-      const card = loc('.project').nth(i);
+      const card = loc('.project-card').nth(i);
       for (const caption of data.projects[item.id].slides) {
         await button('Show ' + caption).click();
         assert.equal(await card.locator('.reel span').innerText(), caption);
@@ -139,14 +140,15 @@ async function test(width, height, quiet = false, fallback = false) {
         await button('Pause ' + item.title + ' slideshow').click();
         await button('Play ' + item.title + ' slideshow').click();
       }
+      await card.locator('button[aria-expanded]').click();
       await card.locator('summary').click();
       assert(await card.getByText(item.contribution).isVisible());
     }
     console.log(width, 'eight stages, milestone links and nine slides passed');
     if (width === 1440) {
-      await center('.project:first-of-type');
-      const card = loc('.project').first();
-      await card.hover();
+      await center('.project-card:first-of-type');
+      const card = loc('.project-card').first();
+      await card.locator('.preview').hover();
       const label = card.locator('.reel span'),
         before = await label.innerText();
       await page.waitForTimeout(5400);

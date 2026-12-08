@@ -16,7 +16,9 @@ Set `NEXT_PUBLIC_SITE_URL` to the public HTTPS origin before a deployment build 
 - The 1440 x 900 WebP captures in `public/project-previews` show Cyber Sakhi (home, threat cases, login), Petro Forge (home, model, simulation modules) and Campus Ninja (home, notes, skills). Keep filenames in slide order, starting at zero.
 - With the production server running, use `node scripts/check-interactions.cjs http://localhost:3000` for browser checks. Install Edge or set `BROWSER_CHANNEL` to an installed Playwright Chromium channel. The test substitutes a speech recorder to verify wording and cancellation. Check audible playback separately. Run `python scripts/check_resume.py` with pypdf installed to verify the approved PDF.
 - The sound control synthesizes a quiet chord locally. The optional slicing game loads only when opened.
-- The standalone portrait is the sole photo used. The original JPEG and optimized WebP are in `public/media`. The social card and introduction thumbnail use that same portrait.
+- About keeps the original profile portrait. Skills uses the transparent cutout from the first supplied suit photo. To reproduce it locally, run `node scripts/portrait.cjs "path/to/photo_2026-12-08_22-28-35.jpg"`. The source ends before both shoes are visible. The matte fades that edge and preserves the photographed pose.
+- The learning map uses Three.js and locally stored Solar System Scope maps. See `public/textures/CREDITS.txt`. Planet sizes, orbits and speeds are illustrative. The same eight controls work with the rendered overview when WebGL is unavailable.
+- Run `node scripts/check-solar.cjs http://localhost:3000` against the production server to check the tags, portrait, planetary picking and responsive fallbacks.
 - For the resume, edit the shared data and `scripts/resume.py`. With ReportLab, Pillow and Poppler installed, run `python scripts/resume.py` from the repository. Commit the regenerated PDF, its WebP rendering and the synchronized text overlay JSON together. The viewer opens the rendered page for browser compatibility and offers the original PDF inline and as a download.
 
 ## Introduction video

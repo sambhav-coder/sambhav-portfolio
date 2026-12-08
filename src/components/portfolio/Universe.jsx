@@ -1,9 +1,11 @@
-import { useRef, useState } from 'react';
+import planets from '@src/constants/planets';
+import { useCallback, useState } from 'react';
 import { motion } from 'framer-motion';
 import data from '@src/constants/journey.json';
 import profile from '@src/constants/profile';
+import Orrery from './Orrery';
 import { TextGenerateEffect } from '../aceternity/TextGenerateEffect';
-import { useActive, useStill } from './Motion';
+import { useStill } from './Motion';
 
 const date = (value) =>
   new Intl.DateTimeFormat('en-GB', {
@@ -36,15 +38,17 @@ export function Milestone({ item }) {
   );
 }
 export default function Universe() {
-  const ref = useRef(null);
-  const active = useActive(ref);
   const still = useStill();
   const [index, set] = useState(0);
-  const [paused, pause] = useState(false);
+  const [focus, setFocus] = useState(-1);
+  const select = useCallback((i) => {
+    set(i);
+    setFocus(i);
+  }, []);
   const stage = data.stages[index];
   const item = profile.projects.find((x) => x.id === stage.project);
   return (
-    <section ref={ref} id="universe" data-nav="Universe" className={`editorial-section cosmos${active && !still && !paused ? ' moving' : ''}`}>
+    <section id="universe" data-nav="Universe" className="editorial-section cosmos">
       <div className="container">
         <small className="eyebrow">04 / Learning universe</small>
         <TextGenerateEffect as="h2" className="section-heading">
@@ -52,48 +56,21 @@ export default function Universe() {
         </TextGenerateEffect>
         <TextGenerateEffect as="p">Select a planet to explore what I’ve studied and what I plan to learn next.</TextGenerateEffect>
         <div className="atlas">
-          <div className="sky" role="group" aria-label="Learning stages">
-            <div className="sun" aria-hidden="true" />
-            {data.stages.map((s, i) => (
-              <button
-                type="button"
-                key={s.title}
-                style={{
-                  '--hue': s.color,
-                  '--diameter': `${s.size}px`,
-                  '--angle': `${i * 45}deg`,
-                }}
-                aria-controls="stage-detail"
-                aria-pressed={index === i}
-                aria-label={`Stage ${i + 1}, ${s.title}`}
-                onClick={() => set(i)}
-              >
-                <i />
-                <span>
-                  0{i + 1} · {s.label}
-                </span>
-              </button>
-            ))}
-            {!still && (
-              <button type="button" className="freeze" onClick={() => pause(!paused)}>
-                {paused ? 'Resume orbits' : 'Pause orbits'}
-              </button>
-            )}
-          </div>
+          <Orrery still={still} index={index} focus={focus} select={select} reset={() => setFocus(-1)} />
           <div id="stage-detail" aria-live="polite" aria-atomic="true">
             <motion.div key={index} initial={still ? false : { opacity: 0.4, y: 9 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: still ? 0 : 0.28 }} style={{ '--hue': stage.color }}>
               <small className="eyebrow">
-                0{index + 1} / 08 · {stage.status}
+                0{index + 1} / 08 · {planets[index].name} · {stage.status}
               </small>
               <TextGenerateEffect as="h3">{stage.title}</TextGenerateEffect>
               <TextGenerateEffect as="p">{stage.detail}</TextGenerateEffect>
               {item && <Milestone item={item} />}
             </motion.div>
             <div className="stageNav">
-              <button type="button" onClick={() => set((index + 7) % 8)}>
+              <button type="button" onClick={() => select((index + 7) % 8)}>
                 ← Previous
               </button>
-              <button type="button" onClick={() => set((index + 1) % 8)}>
+              <button type="button" onClick={() => select((index + 1) % 8)}>
                 Next →
               </button>
             </div>

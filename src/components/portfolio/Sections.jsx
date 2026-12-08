@@ -1,10 +1,11 @@
 import Image from 'next/image';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import p from '@src/constants/profile';
 import PixelPortrait from '../aceternity/PixelPortrait';
+import PixelFigure from '../aceternity/PixelFigure';
 import ProjectCarousel from '../aceternity/ProjectCarousel';
 import SpotlightCard from '../aceternity/SpotlightCard';
-import DraggableSticker from '../aceternity/DraggableSticker';
+import FloatingTag from '../aceternity/FloatingTag';
 import { TextGenerateEffect } from '../aceternity/TextGenerateEffect';
 
 function IntroFilm() {
@@ -56,7 +57,6 @@ export function About() {
   );
 }
 export function Education() {
-  const desk = useRef(null);
   return (
     <section className="editorial-section academic" data-theme="light">
       <div className="container columns">
@@ -73,23 +73,23 @@ export function Education() {
             <br />
             {p.years} · Expected graduation in 2028
           </TextGenerateEffect>
-          <div className="desk" ref={desk}>
-            <DraggableSticker constraints={desk} top="4%" left="1%" rotate={-5} accent="34, 211, 238" label="Java sticker. Use the arrow keys to move it, press Enter to reset.">
+          <div className="float-field" role="group" aria-label="Academic highlights">
+            <FloatingTag rotate={-4} accent="34, 211, 238" duration={6.5} delay={1.2} dx="5px" dy="-10px" spin="1.5deg">
               <strong>Java</strong>
               <small>Course completed</small>
-            </DraggableSticker>
-            <DraggableSticker constraints={desk} top="48%" left="26%" rotate={4} accent="139, 92, 246" label="Flutter and Dart sticker. Use the arrow keys to move it, press Enter to reset.">
-              <strong>Flutter &amp; Dart</strong>
-              <small>Currently learning</small>
-            </DraggableSticker>
-            <DraggableSticker constraints={desk} top="8%" left="52%" rotate={-3} accent="244, 114, 182" label="Campus Ninja sticker. Use the arrow keys to move it, press Enter to reset.">
+            </FloatingTag>
+            <FloatingTag rotate={3} accent="244, 114, 182" duration={7.8} delay={0.4} dx="-6px" dy="-11px" spin="-1.5deg">
               <strong>Campus Ninja</strong>
               <small>Co-founder</small>
-            </DraggableSticker>
-            <DraggableSticker constraints={desk} top="58%" left="6%" rotate={3} accent="34, 211, 238" label="Graduation year sticker. Use the arrow keys to move it, press Enter to reset.">
-              <strong>GGSIPU · 2028</strong>
-              <small>Expected graduation</small>
-            </DraggableSticker>
+            </FloatingTag>
+            <FloatingTag rotate={2} accent="139, 92, 246" duration={8.4} delay={2.1} dx="7px" dy="8px" spin="1deg">
+              <strong>Flutter &amp; Dart</strong>
+              <small>Currently learning</small>
+            </FloatingTag>
+            <FloatingTag rotate={-3} accent="34, 211, 238" duration={7.2} delay={3.4} dx="-5px" dy="9px" spin="-1deg">
+              <strong>GDGC</strong>
+              <small>Emerging Tech Lead</small>
+            </FloatingTag>
           </div>
         </div>
         <div className="numbers">
@@ -119,6 +119,7 @@ export function Skills() {
           <TextGenerateEffect as="h2" className="section-heading">
             What I <em>practice.</em>
           </TextGenerateEffect>
+          <PixelFigure src="/media/sambhav-standing.webp" alt="Sambhav Yadav in a black suit and sunglasses" />
         </div>
         <dl>
           {p.skills.map(([label, value]) => (
