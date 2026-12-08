@@ -51,16 +51,16 @@ async function test(width, height, quiet = false, fallback = false) {
     await shot('hero');
     assert.deepEqual(await page.evaluate(() => window.lines), []);
     await loc('.botBody').click();
-    await button('Stop speech').click();
-    await button('Read aloud').click();
-    await button('Close introduction').click();
-    await page.waitForFunction(() => window.lines.length === 4);
-    assert.deepEqual(await page.evaluate(() => window.lines), [
-      data.introduction,
-      'stop',
-      data.introduction,
-      'stop',
-    ]);
+    assert.equal(await loc('dialog[open]').count(), 0);
+    await button('■ Stop voice').click();
+    await loc('.botHints button').first().click();
+    await button('Stop introduction').click();
+    assert.deepEqual(
+      await page.evaluate(() => window.lines),
+      data.recording
+        ? []
+        : [data.introduction, 'stop', data.introduction, 'stop'],
+    );
     await loc('.intro [aria-haspopup]').click();
     await button('Zoom in').click();
     await button('Zoom out').click();

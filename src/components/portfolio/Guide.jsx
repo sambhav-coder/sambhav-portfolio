@@ -3,7 +3,6 @@ import data from '@src/constants/journey.json';
 import { useStill } from './Motion';
 
 export default function Guide({ aim }) {
-  const dialog = useRef(null);
   const timer = useRef(null);
   const voice = useRef(null);
   const [speaking, setSpeaking] = useState(false);
@@ -11,8 +10,13 @@ export default function Guide({ aim }) {
   const [beam, fire] = useState(false);
   const still = useStill();
   function cancel() {
-    if (voice.current) {
-      voice.current = null;
+    const { current } = voice;
+    voice.current = null;
+    if (current instanceof HTMLAudioElement) {
+      current.onended = null;
+      current.onerror = null;
+      current.pause();
+    } else if (current) {
       window.speechSynthesis?.cancel();
     }
   }
@@ -28,36 +32,42 @@ export default function Guide({ aim }) {
     setSpeaking(false);
   }
   function introduce() {
-    stop();
-    if (!dialog.current.open) dialog.current.showModal();
-    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
-      setUnavailable(true);
+    if (voice.current) {
+      stop();
       return;
     }
     setUnavailable(false);
-    const line = new SpeechSynthesisUtterance(data.introduction);
-    line.lang = 'en-IN';
-    const finish = () => {
-      if (voice.current === line) {
-        voice.current = null;
-        setSpeaking(false);
-      }
+    if (!data.recording && (!window.speechSynthesis || !window.SpeechSynthesisUtterance)) {
+      setUnavailable(true);
+      return;
+    }
+    const line = data.recording ? new Audio(data.recording) : new SpeechSynthesisUtterance(data.introduction);
+    const finish = (failed) => {
+      if (voice.current !== line) return;
+      voice.current = null;
+      setSpeaking(false);
+      setUnavailable(failed);
     };
-    line.onend = finish;
-    line.onerror = () => {
-      if (voice.current === line) setUnavailable(true);
-      finish();
-    };
+    const failed = () => finish(true);
     voice.current = line;
     setSpeaking(true);
+    line.onerror = failed;
     try {
-      window.speechSynthesis.speak(line);
+      if (data.recording) {
+        line.onended = () => finish(false);
+        line.play().catch(failed);
+      } else {
+        line.lang = 'en-IN';
+        line.onend = () => finish(false);
+        window.speechSynthesis.speak(line);
+      }
     } catch {
-      line.onerror();
+      failed();
     }
   }
   function launch(e) {
     if (timer.current) return;
+    stop();
     const area = e.currentTarget.closest('.orbit');
     const points = aim.current?.();
     if (points)
@@ -82,15 +92,16 @@ export default function Guide({ aim }) {
   }
   return (
     <>
-      <button type="button" className="botBody" aria-label="Meet Sambhav, play introduction" aria-haspopup="dialog" onClick={introduce} />
+      <button type="button" className="botBody" aria-label={speaking ? 'Stop introduction' : 'Play introduction'} onClick={introduce} />
       <button type="button" className="botEyes" aria-label="Laser eyes, explore projects" onClick={launch} />
-      <div className="botHints">
+      <div className="botHints" aria-live="polite">
         <button type="button" onClick={introduce}>
-          Body · Meet me
+          {speaking ? '■ Stop voice' : '▶ Body · Meet me'}
         </button>
         <button type="button" onClick={launch}>
           Eyes · Projects ↓
         </button>
+        {unavailable && <a href="#about">Audio unavailable · Read about me ↓</a>}
       </div>
       {beam && (
         <div className="beams" aria-hidden="true">
@@ -98,25 +109,6 @@ export default function Guide({ aim }) {
           <i />
         </div>
       )}
-      <dialog className="hello" ref={dialog} onClose={stop} aria-label="Meet Sambhav">
-        <small className="eyebrow">Meet Sambhav</small>
-        <p>{data.introduction}</p>
-        {unavailable && <p role="status">Speech is unavailable on this device. The full introduction is above.</p>}
-        <div className="buttons">
-          {speaking ? (
-            <button className="ui-button" type="button" onClick={stop}>
-              Stop speech
-            </button>
-          ) : (
-            <button type="button" className="ui-button" onClick={introduce}>
-              Read aloud
-            </button>
-          )}
-          <button type="button" className="ui-button outline" onClick={() => dialog.current.close()}>
-            Close introduction
-          </button>
-        </div>
-      </dialog>
     </>
   );
 }

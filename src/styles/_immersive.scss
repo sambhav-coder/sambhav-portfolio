@@ -114,16 +114,13 @@
 .freeze:hover {
   color: var(--cyan);
 }
-.hello {
-  width: min(90vw, 30rem);
-  background: #10162a;
-  color: white;
-  border: 1px solid #9c91d4;
-  border-radius: 22px;
-  padding: clamp(1.2rem, 4vw, 2.4rem);
+.botHints:has(a) {
+  flex-wrap: wrap;
+  gap: 0 1rem;
 }
-.hello::backdrop {
-  background: #030613cf;
+.botHints a {
+  color: var(--cyan);
+  font-size: 0.84rem;
 }
 .beams {
   position: absolute;
