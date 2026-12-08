@@ -1,6 +1,7 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import { useMedia } from 'react-use';
+import { TextGenerateEffect } from '../aceternity/TextGenerateEffect';
 import Guide from './Guide';
 import Resume from './Resume';
 import Boundary from './Boundary';
@@ -81,11 +82,11 @@ export default function Hero({ still, setStill }) {
           <div className="intro">
             <div key={index} className="chapter">
               <small className="eyebrow">{label}</small>
-              <h1 className={index ? 'chapterTitle' : ''}>
+              <TextGenerateEffect as="h1" className={index ? 'chapterTitle' : ''}>
                 {first} <br />
                 <em>{last}</em>
-              </h1>
-              <p>{copy}</p>
+              </TextGenerateEffect>
+              <TextGenerateEffect as="p">{copy}</TextGenerateEffect>
             </div>
             <div className="buttons">
               <a className="ui-button" href="#work">

@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 import Hero from '@src/components/portfolio/Hero';
 import Universe from '@src/components/portfolio/Universe';
+import RevealBand from '@src/components/portfolio/RevealBand';
 import { Still, useStill } from '@src/components/portfolio/Motion';
 import { About, Education, Skills, Work, Journey } from '@src/components/portfolio/Sections';
 
@@ -13,7 +14,7 @@ function Chapters({ still, setStill }) {
     if (quiet) return undefined;
     gsap.registerPlugin(ScrollTrigger);
     const ctx = gsap.context(() => {
-      gsap.utils.toArray('.section-heading,.project,.bio figure,.role').forEach((el) => {
+      gsap.utils.toArray('.section-heading,.bio figure,.role').forEach((el) => {
         gsap.fromTo(
           el,
           { y: 32, opacity: 0.65 },
@@ -52,6 +53,7 @@ function Chapters({ still, setStill }) {
       <Universe />
       <Work />
       <Journey />
+      <RevealBand />
     </div>
   );
 }

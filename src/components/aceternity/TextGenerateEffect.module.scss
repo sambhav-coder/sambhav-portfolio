@@ -1,0 +1,24 @@
+// Word spans are inline-block so each word gets its own clean blur box;
+// plain inline elements blur per line fragment and cut at line breaks.
+.scope {
+  display: inline;
+}
+.word {
+  display: inline-block;
+  will-change: opacity, filter;
+}
+// The source's Tailwind typography (font-bold / mt-4 / text-2xl / leading-snug
+// / tracking-wide / text-white) only applies in `typography` mode — used by the
+// reference demo. Site usage keeps this project's own type scale and colors,
+// because there is no tailwind-merge here to safely override these values.
+.typography {
+  font-weight: 700;
+}
+.typography > .scope {
+  display: block;
+  margin-top: 1rem;
+  font-size: 1.5rem;
+  line-height: 1.375;
+  letter-spacing: 0.025em;
+  color: var(--snow);
+}

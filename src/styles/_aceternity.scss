@@ -1,0 +1,33 @@
+// Shared styles for the Aceternity adaptations (imported last so it wins over
+// the section styles it refines).
+//
+// Education "sticker desk" — the drag target area for the decorative stickers.
+.desk {
+  position: relative;
+  min-height: 15rem;
+  margin-top: 1.75rem;
+}
+// Skills — each definition row is a spotlight card in a responsive grid.
+.skills dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+}
+.skills dl > div {
+  border: 1px solid var(--line);
+  border-radius: var(--round);
+  padding: 1.4rem 1.5rem;
+}
+.skills dl > div:hover {
+  border-color: rgba(34, 211, 238, 0.45);
+  padding-left: 1.9rem;
+}
+// Footer hosts the falling-beams band behind the contact copy.
+footer {
+  position: relative;
+  overflow: hidden;
+}
+footer .container {
+  position: relative;
+  z-index: 1;
+}

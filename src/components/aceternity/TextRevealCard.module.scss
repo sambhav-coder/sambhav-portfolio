@@ -1,0 +1,95 @@
+// Aceternity Text Reveal Card, ported from Tailwind utilities to SCSS.
+// No Tailwind preflight exists in this project, so margins and line heights
+// are set explicitly to reproduce the source layout.
+.card {
+  position: relative;
+  width: min(40rem, 100%);
+  margin-inline: auto;
+  background: #1d1c20;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.5rem;
+  padding: 2rem;
+  overflow: hidden;
+}
+.strip {
+  position: relative;
+  height: 10rem;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.reveal {
+  position: absolute;
+  z-index: 20;
+  background: #1d1c20;
+  will-change: transform;
+}
+.revealText {
+  margin: 0;
+  padding: 2.5rem 0;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.5;
+  background-image: linear-gradient(to bottom, #ffffff, #d4d4d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 4px 4px 15px rgba(0, 0, 0, 0.5);
+}
+.divider {
+  position: absolute;
+  z-index: 50;
+  height: 10rem;
+  width: 8px;
+  background: linear-gradient(to bottom, transparent, #262626, transparent);
+  will-change: transform;
+}
+.baseWrap {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, white, transparent);
+  mask-image: linear-gradient(to bottom, transparent, white, transparent);
+}
+.baseText {
+  margin: 0;
+  padding: 2.5rem 0;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #323238;
+}
+// The source uses text-base on phones and sm:text-[3rem] from 640px up. The
+// large step is capped at 2.5rem so the real copy lines stay on one line
+// inside the fixed-height strip (wrapping would clip them).
+@media (min-width: 640px) {
+  .revealText,
+  .baseText {
+    font-size: 2.5rem;
+  }
+}
+.title {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  font-weight: 700;
+  color: #fff;
+}
+.description {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  color: #a9a9a9;
+}
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.star {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .divider {
+    will-change: auto;
+  }
+}

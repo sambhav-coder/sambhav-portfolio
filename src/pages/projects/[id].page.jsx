@@ -2,7 +2,8 @@ import Preview from '@src/components/portfolio/Preview';
 import { Milestone } from '@src/components/portfolio/Universe';
 import Link from 'next/link';
 import projects from '@src/constants/projects';
-import { ProjectLinks } from '@src/components/portfolio/Sections';
+import ProjectLinks from '@src/components/portfolio/ProjectLinks';
+import { TextGenerateEffect } from '@src/components/aceternity/TextGenerateEffect';
 
 export function getStaticPaths() {
   return {
@@ -29,8 +30,10 @@ export default function CaseStudy({ index }) {
           <small className="eyebrow">
             {item.field} / {item.status}
           </small>
-          <h1 className="section-heading">{item.title}</h1>
-          <p>{item.summary}</p>
+          <TextGenerateEffect as="h1" className="section-heading">
+            {item.title}
+          </TextGenerateEffect>
+          <TextGenerateEffect as="p">{item.summary}</TextGenerateEffect>
           <ProjectLinks item={item} />
         </div>
         <Preview key={item.id} item={item} detail />
@@ -47,8 +50,8 @@ export default function CaseStudy({ index }) {
           .filter(([, value]) => value)
           .map(([label, value]) => (
             <div key={label}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
+              <TextGenerateEffect as="dt">{label}</TextGenerateEffect>
+              <TextGenerateEffect as="dd">{value}</TextGenerateEffect>
             </div>
           ))}
       </dl>

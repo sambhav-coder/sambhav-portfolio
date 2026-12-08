@@ -1,0 +1,40 @@
+.sticker {
+  position: absolute;
+  padding: 0.7rem 1rem;
+  border-radius: 14px;
+  background: rgba(16, 22, 41, 0.94);
+  border: 1px solid rgba(var(--acc), 0.55);
+  box-shadow: 0 12px 28px rgba(1, 2, 11, 0.45);
+  color: var(--snow);
+  text-align: left;
+  cursor: default;
+  user-select: none;
+  touch-action: auto;
+}
+.sticker strong {
+  display: block;
+  font: 600 0.95rem/1.2 var(--display);
+  letter-spacing: -0.01em;
+  margin-bottom: 0.2rem;
+}
+.sticker small {
+  font-size: 0.78rem;
+  color: rgba(var(--acc), 0.95);
+  letter-spacing: 0.02em;
+}
+.live {
+  cursor: grab;
+  touch-action: none;
+}
+.live:active {
+  cursor: grabbing;
+}
+.sticker:focus-visible {
+  outline: 2px solid rgb(var(--acc));
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sticker {
+    transition: none;
+  }
+}

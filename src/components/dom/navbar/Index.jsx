@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
+import { Glass } from '@samasante/liquid-glass';
 import profile from '@src/constants/profile';
 import Resume from '@src/components/portfolio/Resume';
 import Sound from '@src/components/portfolio/Sound';
@@ -62,7 +63,7 @@ export default function Navbar() {
   return (
     <>
       <header id="site-nav" ref={root} className={styles.root} data-theme="dark">
-        <div className={styles.bar}>
+        <Glass className={styles.bar} style={{ display: 'flex' }}>
           <a className={styles.brand} href="/" onClick={hide} aria-label="Sambhav Yadav home">
             <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" fill="currentColor">
               <path d="M1 24 12 5h6L7 24zm9 0L21 5h6L16 24zm9 0 7-12 4 12z" />
@@ -89,7 +90,7 @@ export default function Navbar() {
               {open ? '×' : '☰'}
             </button>
           </div>
-        </div>
+        </Glass>
         <MenuLinks mobile open={open} current={current} navigate={hide} />
       </header>
       {viewer && <Resume close={() => setViewer(false)} />}

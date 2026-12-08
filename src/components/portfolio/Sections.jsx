@@ -1,8 +1,11 @@
 import Image from 'next/image';
-import Link from 'next/link';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import p from '@src/constants/profile';
-import Preview from './Preview';
+import PixelPortrait from '../aceternity/PixelPortrait';
+import ProjectCarousel from '../aceternity/ProjectCarousel';
+import SpotlightCard from '../aceternity/SpotlightCard';
+import DraggableSticker from '../aceternity/DraggableSticker';
+import { TextGenerateEffect } from '../aceternity/TextGenerateEffect';
 
 function IntroFilm() {
   const [play, setPlay] = useState(false);
@@ -33,22 +36,19 @@ export function About() {
   return (
     <section id="about" data-nav="About" className="editorial-section" data-theme="light">
       <div className="container bio">
-        <figure>
-          <Image src={p.portrait} width={900} height={1200} sizes="(max-width:800px) 90vw, 38vw" alt="Sambhav Yadav in a black jacket and round glasses" />
-          <figcaption>
-            Sambhav Yadav <span>ADGIPS / CSE</span>
-          </figcaption>
-        </figure>
+        <PixelPortrait />
         <div>
           <small className="eyebrow">01 / About me</small>
-          <h2 className="section-heading">
+          <TextGenerateEffect as="h2" className="section-heading">
             Curious about <em>how things work.</em>
-          </h2>
-          <p>
+          </TextGenerateEffect>
+          <TextGenerateEffect as="p">
             I’m Sambhav, a computer science student at ADGIPS. I enjoy the moment a complicated problem starts to make sense on paper. I use Java to practice algorithms. My projects range from
             organizing digital evidence in Cyber Sakhi to helping people explore a simulated oil well in Petro Forge.
-          </p>
-          <p>Outside class, I co-founded Campus Ninja and lead the Emerging Tech Department at GDG on Campus. I’m currently learning how to build mobile apps with Flutter and Dart.</p>
+          </TextGenerateEffect>
+          <TextGenerateEffect as="p">
+            Outside class, I co-founded Campus Ninja and lead the Emerging Tech Department at GDG on Campus. I’m currently learning how to build mobile apps with Flutter and Dart.
+          </TextGenerateEffect>
           <IntroFilm />
         </div>
       </div>
@@ -56,22 +56,41 @@ export function About() {
   );
 }
 export function Education() {
+  const desk = useRef(null);
   return (
     <section className="editorial-section academic" data-theme="light">
       <div className="container columns">
         <div>
           <small className="eyebrow">02 / Education</small>
-          <h2 className="section-heading">
+          <TextGenerateEffect as="h2" className="section-heading">
             Academic <em>record.</em>
-          </h2>
-          <h3>{p.degree}</h3>
-          <p>
+          </TextGenerateEffect>
+          <TextGenerateEffect as="h3">{p.degree}</TextGenerateEffect>
+          <TextGenerateEffect as="p">
             {p.school}, {p.location}
             <br />
             Affiliated with {p.university}
             <br />
             {p.years} · Expected graduation in 2028
-          </p>
+          </TextGenerateEffect>
+          <div className="desk" ref={desk}>
+            <DraggableSticker constraints={desk} top="4%" left="1%" rotate={-5} accent="34, 211, 238" label="Java sticker. Use the arrow keys to move it, press Enter to reset.">
+              <strong>Java</strong>
+              <small>Course completed</small>
+            </DraggableSticker>
+            <DraggableSticker constraints={desk} top="48%" left="26%" rotate={4} accent="139, 92, 246" label="Flutter and Dart sticker. Use the arrow keys to move it, press Enter to reset.">
+              <strong>Flutter &amp; Dart</strong>
+              <small>Currently learning</small>
+            </DraggableSticker>
+            <DraggableSticker constraints={desk} top="8%" left="52%" rotate={-3} accent="244, 114, 182" label="Campus Ninja sticker. Use the arrow keys to move it, press Enter to reset.">
+              <strong>Campus Ninja</strong>
+              <small>Co-founder</small>
+            </DraggableSticker>
+            <DraggableSticker constraints={desk} top="58%" left="6%" rotate={3} accent="34, 211, 238" label="Graduation year sticker. Use the arrow keys to move it, press Enter to reset.">
+              <strong>GGSIPU · 2028</strong>
+              <small>Expected graduation</small>
+            </DraggableSticker>
+          </div>
         </div>
         <div className="numbers">
           {[
@@ -97,41 +116,20 @@ export function Skills() {
       <div className="container columns">
         <div>
           <small className="eyebrow">03 / Skills</small>
-          <h2 className="section-heading">
+          <TextGenerateEffect as="h2" className="section-heading">
             What I <em>practice.</em>
-          </h2>
+          </TextGenerateEffect>
         </div>
         <dl>
           {p.skills.map(([label, value]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
+            <SpotlightCard key={label}>
+              <TextGenerateEffect as="dt">{label}</TextGenerateEffect>
+              <TextGenerateEffect as="dd">{value}</TextGenerateEffect>
+            </SpotlightCard>
           ))}
         </dl>
       </div>
     </section>
-  );
-}
-export function ProjectLinks({ item }) {
-  return (
-    <div className="buttons">
-      {p.leadership
-        .filter((row) => row.url === item.url)
-        .map((row) => (
-          <a key={row.linkedin} className="ui-button outline" href={row.linkedin}>
-            LinkedIn ↗
-          </a>
-        ))}
-      {item.repo && (
-        <a className="ui-button outline" href={item.repo}>
-          GitHub ↗
-        </a>
-      )}
-      <a className="ui-button" href={item.url}>
-        {item.repo ? 'Visit demo' : 'Visit Campus Ninja'} ↗
-      </a>
-    </div>
   );
 }
 export function Work() {
@@ -139,41 +137,10 @@ export function Work() {
     <section className="editorial-section work" id="work" tabIndex={-1} data-nav="Work">
       <div className="container">
         <small className="eyebrow">05 / Projects</small>
-        <h2 className="section-heading">
+        <TextGenerateEffect as="h2" className="section-heading">
           Selected <em>work.</em>
-        </h2>
-        {p.projects.map((item, i) => (
-          <article key={item.id} className="project">
-            <Preview item={item} />
-            <div>
-              <small className="eyebrow">
-                0{i + 1} / {item.field}
-              </small>
-              <h3>
-                <Link className="cardTarget" href={`/projects/${item.id}`}>
-                  {item.title} ↗
-                </Link>
-              </h3>
-              <p>{item.summary}</p>
-              <details className="context">
-                <summary>Problem and my contribution</summary>
-                <p>{item.problem}</p>
-                <p>{item.contribution}</p>
-              </details>
-              <div className="tags">
-                {[item.status, ...item.stack].map((tag) => (
-                  <span className="badge" key={tag}>
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <Link className="textLink" href={`/projects/${item.id}`}>
-                Read project overview →
-              </Link>
-              <ProjectLinks item={item} />
-            </div>
-          </article>
-        ))}
+        </TextGenerateEffect>
+        <ProjectCarousel items={p.projects} />
       </div>
     </section>
   );
@@ -185,30 +152,30 @@ export function Journey() {
         <div className="container columns">
           <div>
             <small className="eyebrow">06 / Community</small>
-            <h2 className="section-heading">
+            <TextGenerateEffect as="h2" className="section-heading">
               Beyond <em>the code.</em>
-            </h2>
-            <p>
+            </TextGenerateEffect>
+            <TextGenerateEffect as="p">
               My Java coursework led me to think more carefully about algorithms and system design. Alongside projects like Cyber Sakhi and Petro Forge, I’ve found a place in two student communities.
               My next focus is mobile development.
-            </p>
+            </TextGenerateEffect>
             <article className="role">
               <small>Certificate of completion</small>
-              <h4>{p.certification.title}</h4>
-              <p>
+              <TextGenerateEffect as="h4">{p.certification.title}</TextGenerateEffect>
+              <TextGenerateEffect as="p">
                 {p.certification.issuer}
                 <br />
                 {p.certification.dates}
-              </p>
+              </TextGenerateEffect>
             </article>
           </div>
           <div>
-            <h3>Leadership &amp; Responsibility</h3>
+            <TextGenerateEffect as="h3">Leadership &amp; Responsibility</TextGenerateEffect>
             {p.leadership.map((row) => (
               <article className="role" key={row.name}>
                 <small>{row.role}</small>
-                <h4>{row.name}</h4>
-                <p>{row.detail}</p>
+                <TextGenerateEffect as="h4">{row.name}</TextGenerateEffect>
+                <TextGenerateEffect as="p">{row.detail}</TextGenerateEffect>
                 <div className="footlinks">
                   {row.url && <a href={row.url}>Website ↗</a>}
                   <a href={row.linkedin}>LinkedIn ↗</a>
@@ -223,15 +190,15 @@ export function Journey() {
         <div className="container columns">
           <div>
             <small className="eyebrow">07 / Hackathons &amp; Achievements</small>
-            <h2 className="section-heading">
+            <TextGenerateEffect as="h2" className="section-heading">
               Hackathon <em>rounds.</em>
-            </h2>
+            </TextGenerateEffect>
           </div>
           <dl>
             {p.achievements.map(([name, result]) => (
               <div key={name}>
-                <dt>{name}</dt>
-                <dd>{result}</dd>
+                <TextGenerateEffect as="dt">{name}</TextGenerateEffect>
+                <TextGenerateEffect as="dd">{result}</TextGenerateEffect>
               </div>
             ))}
           </dl>

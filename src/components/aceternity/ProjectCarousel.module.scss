@@ -1,0 +1,130 @@
+.track {
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem 0.25rem 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1rem, 2vw, 1.6rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(196, 181, 253, 0.35) transparent;
+}
+.track::-webkit-scrollbar {
+  height: 8px;
+}
+.track::-webkit-scrollbar-thumb {
+  background: rgba(196, 181, 253, 0.3);
+  border-radius: 999px;
+}
+.track::-webkit-scrollbar-track {
+  background: transparent;
+}
+.card {
+  position: relative;
+  flex: 0 0 clamp(17.5rem, 44%, 25rem);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  background: rgba(13, 14, 30, 0.6);
+  border: 1px solid var(--line);
+  border-radius: var(--round);
+  overflow: hidden;
+  transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.25s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 40%), rgba(255, 255, 255, 0.07), rgba(34, 211, 238, 0.05) 42%, transparent 68%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.card:hover {
+  border-color: rgba(196, 181, 253, 0.45);
+  box-shadow: 0 24px 55px rgba(1, 2, 11, 0.45);
+}
+.card:hover::before {
+  opacity: 1;
+}
+.media {
+  padding: 10px 10px 0;
+}
+.head {
+  position: relative;
+  display: grid;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 1.15rem 1.3rem 1.35rem;
+  text-align: left;
+  color: var(--snow);
+  cursor: pointer;
+}
+.head:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: -3px;
+}
+.title {
+  font: 600 clamp(1.35rem, 2vw, 1.7rem)/1.15 var(--display);
+  letter-spacing: -0.03em;
+  padding-right: 1.8rem;
+}
+.summary {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sign {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.3rem;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--cyan);
+}
+.card.open .sign {
+  color: var(--pink);
+}
+.body {
+  overflow: hidden;
+}
+.inner {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0 1.3rem 1.5rem;
+  font-size: 0.95rem;
+}
+.inner :global(.context) {
+  margin-top: 0.4rem;
+}
+.inner :global(.tags) {
+  margin: 0.9rem 0;
+}
+.inner :global(.buttons) {
+  margin-top: 1rem;
+  justify-content: flex-start;
+}
+@media (max-width: 700px) {
+  .card {
+    flex-basis: 86%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: border-color 0.3s ease;
+    transform: none;
+  }
+}

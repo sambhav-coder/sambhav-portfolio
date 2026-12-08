@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import data from '@src/constants/journey.json';
 import profile from '@src/constants/profile';
+import { TextGenerateEffect } from '../aceternity/TextGenerateEffect';
 import { useActive, useStill } from './Motion';
 
 const date = (value) =>
@@ -18,15 +19,15 @@ export function Milestone({ item }) {
       <strong>{item.title}</strong>
       {history.first ? (
         <>
-          <p>
+          <TextGenerateEffect as="p">
             First and latest commits · UTC
             <br />
             {date(history.first)} – {date(history.last)}
-          </p>
+          </TextGenerateEffect>
           <a href={`${item.repo}/commit/${history.sha}`}>View latest recorded commit ↗</a>
         </>
       ) : (
-        <p>Private repository. No public commit dates.</p>
+        <TextGenerateEffect as="p">Private repository. No public commit dates.</TextGenerateEffect>
       )}
       <a className="textLink" href={item.url}>
         Visit {item.title} ↗
@@ -46,10 +47,10 @@ export default function Universe() {
     <section ref={ref} id="universe" data-nav="Universe" className={`editorial-section cosmos${active && !still && !paused ? ' moving' : ''}`}>
       <div className="container">
         <small className="eyebrow">04 / Learning universe</small>
-        <h2 className="section-heading">
+        <TextGenerateEffect as="h2" className="section-heading">
           From Java to <em>mobile apps.</em>
-        </h2>
-        <p>Select a planet to explore what I’ve studied and what I plan to learn next.</p>
+        </TextGenerateEffect>
+        <TextGenerateEffect as="p">Select a planet to explore what I’ve studied and what I plan to learn next.</TextGenerateEffect>
         <div className="atlas">
           <div className="sky" role="group" aria-label="Learning stages">
             <div className="sun" aria-hidden="true" />
@@ -84,8 +85,8 @@ export default function Universe() {
               <small className="eyebrow">
                 0{index + 1} / 08 · {stage.status}
               </small>
-              <h3>{stage.title}</h3>
-              <p>{stage.detail}</p>
+              <TextGenerateEffect as="h3">{stage.title}</TextGenerateEffect>
+              <TextGenerateEffect as="p">{stage.detail}</TextGenerateEffect>
               {item && <Milestone item={item} />}
             </motion.div>
             <div className="stageNav">

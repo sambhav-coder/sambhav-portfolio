@@ -1,19 +1,22 @@
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import p from '@src/constants/profile';
+import Beams from '@src/components/aceternity/Beams';
+import { TextGenerateEffect } from '@src/components/aceternity/TextGenerateEffect';
 
 const Game = dynamic(() => import('@src/components/portfolio/Game'), { ssr: false });
 export default function Footer() {
   const [play, setPlay] = useState(false);
   return (
     <footer id="contact" data-nav="Contact">
+      <Beams />
       <div className="container">
         <small className="eyebrow">Contact</small>
-        <h2 className="display-title">
+        <TextGenerateEffect as="h2" className="display-title">
           Have an idea?
           <br />
           <em>Let’s build it.</em>
-        </h2>
+        </TextGenerateEffect>
         <a className="email" href={`mailto:${p.email}`}>
           {p.email} ↗
         </a>

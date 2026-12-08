@@ -1,0 +1,40 @@
+.wrap {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.lens {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+}
+.lens.on {
+  opacity: 1;
+  animation: pop 0.24s ease-out;
+}
+.zoom {
+  position: absolute;
+  inset: 0;
+}
+.ring {
+  position: absolute;
+  z-index: 6;
+  border-radius: 50%;
+  border: 1.5px solid rgba(226, 216, 255, 0.75);
+  box-shadow:
+    0 0 18px rgba(139, 92, 246, 0.4),
+    inset 0 0 22px rgba(34, 211, 238, 0.18);
+  pointer-events: none;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lens {
+    animation: none;
+  }
+}

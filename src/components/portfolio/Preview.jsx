@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import data from '@src/constants/journey.json';
+import Lens from '../aceternity/Lens';
 import { useActive, useStill } from './Motion';
 
 export default function Preview({ item, detail = false }) {
@@ -53,9 +54,11 @@ export default function Preview({ item, detail = false }) {
       aria-label={`${item.title} screenshots`}
     >
       {detail ? (
-        <a className="frames" href={`/project-previews/${item.id}-${index}.webp`} aria-label="Open full resolution screenshot">
-          {frames}
-        </a>
+        <Lens>
+          <a className="frames" href={`/project-previews/${item.id}-${index}.webp`} aria-label="Open full resolution screenshot">
+            {frames}
+          </a>
+        </Lens>
       ) : (
         <Link className="frames" href={`/projects/${item.id}`} aria-label={`Read about ${item.title}`}>
           {frames}
