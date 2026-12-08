@@ -1,66 +1,37 @@
-import profile from '@src/constants/profile';
-import NextHead from 'next/head';
-import { NextSeo } from 'next-seo';
-import PropTypes from 'prop-types';
+import Head from 'next/head';
+import { useRouter } from 'next/router';
+import p from '@src/constants/profile';
 
-// Set this to your real domain before deploying.
-const SITE_URL = 'https://example.com';
-const OG_IMAGE = `${SITE_URL}/og.png`;
-
-// https://schema.org/Person — helps search engines attribute the site to you.
-const getSchema = () => ({
-  '@context': 'http://schema.org',
-  '@type': 'Person',
-  name: profile.name,
-  description: profile.description,
-});
-
-function CustomHead({ title = '', description, keywords }) {
+export default function CustomHead({ title, description = p.description }) {
+  const path = useRouter().asPath.split(/[?#]/)[0];
+  const origin = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || '';
+  const label = title ? `${title} | ${p.name}` : `${p.name} | Computer Science & Mobile Development`;
+  const person = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: p.name,
+    email: p.email,
+    telephone: p.phone,
+    description: p.description,
+    sameAs: [p.github, p.linkedin],
+    image: origin + p.portrait,
+  };
   return (
-    <>
-      <NextHead>
-        <meta httpEquiv="x-ua-compatible" content="ie=edge" />
-        <meta httpEquiv="x-dns-prefetch-control" content="off" />
-        <meta name="robots" content={process.env.NODE_ENV !== 'development' ? 'index,follow' : 'noindex,nofollow'} />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="keywords" content={keywords && keywords.length ? keywords.join(',') : keywords} />
-        <meta name="author" content={profile.name} />
-        <meta name="referrer" content="no-referrer" />
-        <meta name="format-detection" content="telephone=no" />
-
-        <link rel="canonical" href={SITE_URL} />
-        <title>{title}</title>
-
-        <meta property="og:image" content={OG_IMAGE} />
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
-        <meta property="og:url" content={SITE_URL} />
-
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={OG_IMAGE} />
-
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-        <link rel="manifest" href="/site.webmanifest" />
-        <meta name="theme-color" content="#090810" />
-
-        {/* eslint-disable-next-line react/no-danger */}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(getSchema()) }} />
-      </NextHead>
-      <NextSeo title={title} description={description} />
-    </>
+    <Head>
+      <title>{label}</title>
+      <meta name="description" content={description} />
+      <meta name="author" content={p.name} />
+      <meta name="theme-color" content="#090810" />
+      <meta property="og:type" content="website" />
+      <meta property="og:title" content={label} />
+      <meta property="og:description" content={description} />
+      <meta property="og:image" content={`${origin}/og.png`} />
+      <meta name="twitter:card" content="summary_large_image" />
+      {origin && <link rel="canonical" href={origin + path} />}
+      <link rel="icon" href="/mark.svg" />
+      <link rel="manifest" href="/site.webmanifest" />
+      {/* eslint-disable-next-line react/no-danger */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
+    </Head>
   );
 }
-
-CustomHead.propTypes = {
-  title: PropTypes.string.isRequired,
-  description: PropTypes.string.isRequired,
-  keywords: PropTypes.arrayOf(PropTypes.string),
-};
-
-CustomHead.defaultProps = { keywords: [] };
-
-export default CustomHead;

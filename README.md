@@ -1,164 +1,36 @@
-![cover](/public/og.png)
+# Sambhav Yadav
 
-# Personal Site Template
+A personal portfolio built with the Next.js Pages Router, React, Sass and React Three Fiber.
 
-An animated one-person portfolio built with Next.js, React Three Fiber and GSAP.
-Every section is wired to placeholder content, so you can clone it, edit a handful
-of files, and have your own site.
+## Run locally
 
-**Sections included:** intro loader, 3D hero, personal intro, stats grid, pull
-quote, scroll-stacked "Ventures" cards, education & skills, project index,
-per-project case-study pages, a sliceable pre-footer game, and a full footer with
-social icons.
+Use Node 22.12+ or Node 24 and npm. Run `npm ci`, then `npm run dev`. For a production check, run `npm run lint`, `npm run build`, and `npm start`. With the server running, use `node scripts/check.mjs http://localhost:3000`.
 
----
+Set `NEXT_PUBLIC_SITE_URL` to the public HTTPS origin before a deployment build to generate the sitemap, absolute preview URLs and canonical metadata. Review the outstanding npm security advisories before public hosting. This repository still uses the inherited Next.js 14 dependency line.
+
+## Editing
+
+- Edit verified content in `src/constants/portfolio.json`. The public contact information, portrait and resume are intentionally downloadable. Never put private project links or credentials here.
+- The homepage uses native scrolling. The five desktop chapters share a sticky stage. Reduced motion uses the static robot illustration. The animated character lives in `src/components/portfolio/Robot.jsx`. Replace Character with a rigged GLB component inside the same canvas, normalize its height to about 4.5 scene units and map its clips to the existing progress input.
+- Project covers are original illustrations. The overview pages distinguish project technology from personal skills. Legacy numbered URLs redirect to their matching entries.
+- The sound control synthesizes a quiet chord locally. The optional slicing game loads only when opened.
+- The standalone portrait is the sole photo used. The original JPEG and optimized WebP are in `public/media`. The social card and introduction thumbnail use that same portrait.
+- For the resume, edit the shared data and `scripts/resume.py`. With ReportLab, Pillow and Poppler installed, run `python scripts/resume.py` from the repository. Commit the regenerated PDF, its WebP rendering and the synchronized text overlay JSON together. The viewer opens the rendered page for browser compatibility and offers the original PDF inline and as a download.
+
+## Introduction video
+
+The approved facts are assembled into a roughly one-minute English script in the `script` field of `src/constants/portfolio.json`. Visitors can read it in About. The thumbnail is `public/media/intro.webp`. No generated talking-head video is included.
+
+1. Select an authorized photo-avatar provider. Check its current price, likeness consent requirements, data retention, deletion and training terms before sharing the portrait. Obtain approval for the upload and any charge.
+2. In the provider's talking-photo workflow, use `public/media/sambhav-original.jpg`. Frame the face and shoulders without stretching the photograph. Complete the provider's identity and consent steps.
+3. Paste the script. Choose a licensed English voice or record your own narration. Aim for 135–145 words per minute. Preview the pronunciation of Sambhav, ADGIPS, Sakhi and Petro Forge. Check lip synchronization and facial motion before exporting.
+4. Export a landscape H.264 MP4 with AAC audio and corrected English WebVTT captions. Save them as `public/videos/sambhav-intro.mp4` and `public/videos/sambhav-intro.vtt`.
+5. Set `video` and `captions` in the profile JSON to the corresponding paths beginning with `/videos/`. Rebuild. Test playback, captions, seeking, fullscreen and phone layout. The player loads media only after a click. Keep both values null until the files are ready.
 
 ## Attribution
 
 This is built on the open-source portfolio template by **Evangelos Giatsidis**.
 
-> _"Original portfolio design and development by Evangelos Giatsidis — [giats.me](https://giats.me)"_
+> Original portfolio design and development by Evangelos Giatsidis — [giats.me](https://giats.me)
 
-The upstream project is MIT licensed **with attribution required**. Keep this
-section and the `LICENSE` file in place if you use this.
-
-- Upstream source: [github.com/Giats2498/giats-portfolio](https://github.com/Giats2498/giats-portfolio)
-
-All imagery, fonts and copy from both the upstream project and the site this was
-derived from have been removed. Everything shipped here is generated placeholder
-content that you are free to replace.
-
----
-
-## Quick start
-
-```bash
-npm install
-npm run dev      # http://localhost:3000
-```
-
-```bash
-npm run build && npm start
-npm run lint
-```
-
-Requires Node 20+.
-
----
-
-## Where the content lives
-
-Start here. These six files hold almost everything you need to change:
-
-| File | What it controls |
-| --- | --- |
-| `src/constants/experience.js` | The "Ventures" card stack (roles, dates, descriptions) |
-| `src/constants/projects.js` | Project list **and** each project's detail page |
-| `src/constants/stats.js` | The "By the Numbers" grid |
-| `src/constants/credentials.js` | Education, skills, languages |
-| `src/components/dom/navbar/constants/footerLinks.js` | Your social links |
-| `src/components/dom/navbar/constants/menuLinks.js` | Top-level navigation |
-
-Then the prose, which lives inline in the components:
-
-| File | What it controls |
-| --- | --- |
-| `src/pages/components/home/Index.jsx` | Hero headline and sub-paragraph |
-| `src/pages/components/about/Index.jsx` | Name, pull quote, short intro |
-| `src/pages/components/quote/Index.jsx` | Full-screen scroll-revealed quote |
-| `src/pages/about/components/overview/Overview.jsx` | The long-form "My story" |
-| `src/pages/about/components/services/constants/Containt.jsx` | Services |
-| `src/pages/about/components/process/constants/Containt.jsx` | Process / values |
-| `src/components/dom/Footer.jsx` | Footer brand line, CTA, contact |
-| `src/components/dom/Loader.jsx` | The name shown on the intro screen |
-| `src/components/dom/CustomHead.jsx` | SEO defaults, JSON-LD schema, `SITE_URL` |
-
----
-
-## Rules the layout depends on
-
-Four things will break if you ignore them:
-
-**Services must have exactly 3 entries.** `services/Other.jsx` hardcodes three
-colours and an `index === 2` branch.
-
-**Process must have exactly 2 entries.** `process/Other.jsx` hardcodes two colours.
-
-**`smallTitle` in both files is rendered as 3D text on a sphere.** Keep it to one
-short word.
-
-**Body copy is hand-broken, one line per element, with separate desktop and mobile
-variants.** This is deliberate — it gives you control over where lines wrap. Edit
-both variants, and keep line lengths within a block roughly even or the text
-looks ragged.
-
----
-
-## Before you deploy
-
-**Set your domain** in three places, all currently `https://example.com`:
-
-- `src/components/dom/CustomHead.jsx` → `SITE_URL`
-- `next-sitemap.config.js` → `siteUrl`
-- `public/robots.txt` → `Host` and `Sitemap`
-
-**Replace the placeholder images** in `public/`:
-
-| Path | What it is |
-| --- | --- |
-| `public/projects/project-{1,2,3}/` | Project cover + gallery images |
-| `public/roles/role-{1..4}.webp` + `-blur` | Ventures cards. The sharp file is the framed thumbnail; the blurred one is the full-bleed background |
-| `public/profile/front.webp`, `back.webp` | Your photo |
-| `public/og.png` | Link-preview card (1200×630) |
-| `public/favicon-*.png`, `apple-touch-icon.png`, `android-chrome-*.png` | Favicons |
-| `public/shapes/` | Sprites for the pre-footer game |
-
----
-
-## Typography
-
-The original design used **Neue Haas Grotesk Display Pro**, a commercial typeface
-that cannot be redistributed. This template falls back to a system grotesque
-stack instead, which is close in feel but not identical.
-
-To use your own licensed font, drop the `.woff2` files into `public/fonts/`,
-restore the `@font-face` blocks in `src/styles/fonts.scss` for weights 450, 550,
-650 and 750, and add preload tags in `src/pages/_document.page.jsx`.
-
-Note: a `<link>` preload without `rel` and `crossOrigin` is silently ignored by
-browsers — a mistake that is easy to miss because nothing errors.
-
----
-
-## Deploying
-
-It is a standard Next.js app, so anything that runs Next works: Vercel, Netlify,
-Railway, Render, or a container.
-
-```bash
-npm run build
-npm start        # honours the PORT env var
-```
-
-If your host runs a dependency vulnerability scan (Railway does), run
-`npm audit` first — a HIGH advisory in `next` will block the build outright.
-
----
-
-## Tech stack
-
-- [Next.js 14](https://nextjs.org/) (pages router), React 18
-- [React Three Fiber](https://docs.pmnd.rs/react-three-fiber) + Drei + Rapier physics
-- [GSAP](https://greensock.com/gsap/) with ScrollTrigger, [Lenis](https://lenis.darkroom.engineering/) smooth scroll
-- SCSS modules
-- [@samasante/liquid-glass](https://github.com/samasante/liquid-glass) for the glass nav and menu
-
-> The glass refraction rides on `backdrop-filter: url()`, which ships in Chromium
-> desktop only. Safari, Firefox and all iOS browsers get frost, tint and a rim
-> light but no geometric distortion. That is a graceful fallback, not a bug.
-
----
-
-## Licence
-
-MIT, inheriting the upstream attribution requirement. See `LICENSE`.
+Retain the upstream attribution and [MIT license](LICENSE). [Upstream repository](https://github.com/Giats2498/giats-portfolio).

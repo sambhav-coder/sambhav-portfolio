@@ -1,0 +1,214 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { useState } from 'react';
+import p from '@src/constants/profile';
+
+function IntroFilm() {
+  const [play, setPlay] = useState(false);
+  const [failed, setFailed] = useState(false);
+  return (
+    <div className="film">
+      {failed && <p role="status">The video could not load. You can read the introduction below.</p>}
+      {p.video &&
+        !failed &&
+        (play ? (
+          <video onError={() => setFailed(true)} controls playsInline autoPlay preload="none" poster="/media/intro.webp" src={p.video}>
+            <track kind="captions" src={p.captions || undefined} srcLang="en" label="English" />
+          </video>
+        ) : (
+          <button type="button" className="play" onClick={() => setPlay(true)}>
+            <Image src="/media/intro.webp" width={1280} height={720} alt="" />
+            <span>▶ Play introduction</span>
+          </button>
+        ))}
+      <details>
+        <summary>Read my one-minute introduction</summary>
+        <p>{p.script}</p>
+      </details>
+    </div>
+  );
+}
+export function About() {
+  return (
+    <section id="about" data-nav="About" className="editorial-section" data-theme="light">
+      <div className="container bio">
+        <figure>
+          <Image src={p.portrait} width={900} height={1200} alt="Sambhav Yadav in a black jacket and round glasses" />
+          <figcaption>
+            Sambhav Yadav <span>ADGIPS / CSE</span>
+          </figcaption>
+        </figure>
+        <div>
+          <small className="eyebrow">01 / About me</small>
+          <h2 className="section-heading">
+            Curious about <em>how things work.</em>
+          </h2>
+          <p>I’m Sambhav, a computer science student at ADGIPS. I enjoy the moment a complicated problem starts to make sense on paper. Java is where I put those ideas to the test.</p>
+          <p>Outside class, I co-founded Campus Ninja and lead the Emerging Tech Department at GDG on Campus. I’m currently learning how to build mobile apps with Flutter and Dart.</p>
+          <IntroFilm />
+        </div>
+      </div>
+    </section>
+  );
+}
+export function Education() {
+  return (
+    <section className="editorial-section academic" data-theme="light">
+      <div className="container columns">
+        <div>
+          <small className="eyebrow">02 / Education</small>
+          <h2 className="section-heading">
+            Academic <em>record.</em>
+          </h2>
+          <h3>{p.degree}</h3>
+          <p>
+            {p.school}
+            <br />
+            Affiliated with {p.university}
+            <br />
+            {p.years} · Expected graduation in 2028
+          </p>
+        </div>
+        <div className="numbers">
+          {[
+            [p.cgpa, 'Overall CGPA'],
+            [p.sgpa, 'Previous semester SGPA'],
+          ].map(([value, label]) => (
+            <div key={label}>
+              <strong>
+                {value.split('/')[0]}
+                <span>/10</span>
+              </strong>
+              {label}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+export function Skills() {
+  return (
+    <section className="editorial-section skills">
+      <div className="container columns">
+        <div>
+          <small className="eyebrow">03 / Skills</small>
+          <h2 className="section-heading">
+            What I <em>practice.</em>
+          </h2>
+        </div>
+        <dl>
+          {p.skills.map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+export function ProjectLinks({ item }) {
+  return (
+    <div className="buttons">
+      {item.repo && (
+        <a className="ui-button outline" href={item.repo}>
+          GitHub ↗
+        </a>
+      )}
+      <a className="ui-button" href={item.url}>
+        {item.repo ? 'Visit demo' : 'Visit Campus Ninja'} ↗
+      </a>
+    </div>
+  );
+}
+export function Work() {
+  return (
+    <section className="editorial-section work" id="work" data-nav="Work">
+      <div className="container">
+        <small className="eyebrow">04 / Projects</small>
+        <h2 className="section-heading">
+          Selected <em>work.</em>
+        </h2>
+        {p.projects.map((item, i) => (
+          <article key={item.id} className="project">
+            <Link className="art" href={`/projects/${item.id}`} aria-label={`Read about ${item.title}`}>
+              <Image unoptimized src={`/media/${item.id}.svg`} width={800} height={540} alt="" />
+            </Link>
+            <div>
+              <small className="eyebrow">
+                0{i + 1} / {item.field}
+              </small>
+              <h3>
+                <Link href={`/projects/${item.id}`}>{item.title} ↗</Link>
+              </h3>
+              <p>{item.summary}</p>
+              <div className="tags">
+                {[item.status, ...item.stack].map((tag) => (
+                  <span className="badge" key={tag}>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <Link className="textLink" href={`/projects/${item.id}`}>
+                Read project overview →
+              </Link>
+              <ProjectLinks item={item} />
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+export function Journey() {
+  return (
+    <div id="journey" data-nav="Journey" data-theme="light">
+      <section className="editorial-section">
+        <div className="container columns">
+          <div>
+            <small className="eyebrow">05 / Learning journey</small>
+            <h2 className="section-heading">
+              Learning <em>together.</em>
+            </h2>
+            <p>{p.course} I’m now exploring mobile interfaces with Flutter and Dart.</p>
+          </div>
+          <div>
+            <h3>Campus leadership</h3>
+            {p.leadership.map((row) => (
+              <article className="role" key={row.name}>
+                <small>{row.role}</small>
+                <h4>{row.name}</h4>
+                <p>{row.detail}</p>
+                <div className="footlinks">
+                  {row.url && <a href={row.url}>Website ↗</a>}
+                  <a href={row.linkedin}>LinkedIn ↗</a>
+                  {row.email && <a href={`mailto:${row.email}`}>{row.email}</a>}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="editorial-section academic">
+        <div className="container columns">
+          <div>
+            <small className="eyebrow">06 / Achievements</small>
+            <h2 className="section-heading">
+              Hackathon <em>rounds.</em>
+            </h2>
+          </div>
+          <dl>
+            {p.achievements.map(([name, result]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{result}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    </div>
+  );
+}

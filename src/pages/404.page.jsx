@@ -1,12 +1,12 @@
-import { useEffect } from 'react';
-import { useRouter } from 'next/router';
+import Link from 'next/link';
 
-export default function Custom404() {
-  const router = useRouter();
-
-  useEffect(() => {
-    router.push('/');
-  }, [router]);
-
-  return null;
+export default function Missing() {
+  return (
+    <div className="case container">
+      <h1>Page not found</h1>
+      <Link className="textLink" href="/">
+        Return home →
+      </Link>
+    </div>
+  );
 }

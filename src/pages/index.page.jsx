@@ -1,31 +1,15 @@
-/* eslint-disable react/jsx-props-no-spreading */
-import profile from '@src/constants/profile';
-import Home from '@src/pages/components/home/Index';
-import About from '@src/pages/components/about/Index';
-import Stats from '@src/pages/components/stats/Index';
-import Quote from '@src/pages/components/quote/Index';
-import Experience from '@src/pages/components/experience/Index';
-import Credentials from '@src/pages/components/credentials/Index';
-import CustomHead from '@src/components/dom/CustomHead';
+import Hero from '@src/components/portfolio/Hero';
+import { About, Education, Skills, Work, Journey } from '@src/components/portfolio/Sections';
 
-const seo = {
-  title: `${profile.name} | Developer Portfolio`,
-  description: profile.description,
-  keywords: [profile.name, 'Computer Science', 'Developer', 'Portfolio'],
-};
-
-function Page() {
+export default function Home() {
   return (
     <>
-      <CustomHead {...seo} />
-      <Home />
+      <Hero />
       <About />
-      <Stats />
-      <Quote />
-      <Experience />
-      <Credentials />
+      <Education />
+      <Skills />
+      <Work />
+      <Journey />
     </>
   );
 }
-
-export default Page;

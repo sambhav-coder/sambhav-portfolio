@@ -1,5 +1,5 @@
 {
-  "name": "personal-site-template",
+  "name": "sambhav-portfolio",
   "version": "1.0.0",
   "private": true,
   "engines": {
@@ -9,7 +9,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "postbuild": "next-sitemap",
+    "postbuild": "node scripts/sitemap.cjs",
     "lint": "next lint"
   },
   "lint-staged": {

@@ -1,7 +1,3 @@
-const profile = {
-  name: 'Sambhav Yadav',
-  description: 'Computer science engineering student, developer and hackathon participant interested in emerging technology.',
-  resumeUrl: null,
-  email: null,
-};
+import profile from './portfolio.json';
+
 export default profile;

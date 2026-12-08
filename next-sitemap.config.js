@@ -1,6 +1,5 @@
 module.exports = {
-  // Change this to your domain before deploying.
-  siteUrl: 'https://example.com/',
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL,
   generateRobotsTxt: true,
   generateIndexSitemap: false,
 };

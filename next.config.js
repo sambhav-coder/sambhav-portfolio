@@ -52,6 +52,7 @@ const nextConfig = {
     },
   ],
   redirects: async () => [
+    ...require('./src/constants/portfolio.json').projects.map(({ id }, i) => ({ source: '/projects/project-' + (i + 1), destination: '/projects/' + id, permanent: true })),
     {
       source: '/home',
       destination: '/',
